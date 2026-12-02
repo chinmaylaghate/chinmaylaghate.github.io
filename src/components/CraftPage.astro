@@ -1,0 +1,91 @@
+---
+// Shared layout for the craft pages (paintings, leather goods), moved from the old Squarespace site.
+import Base from '../layouts/Base.astro';
+
+interface Item { src: string; alt: string; href?: string }
+interface Props {
+  title: string; description: string; eyebrow: string; heading: string; intro: string;
+  hero: { src: string; alt: string }; latest: { label: string; href: string };
+  story: string[]; studio: { heading: string; text: string[]; image?: { src: string; alt: string } };
+  galleryTitle: string; galleryNote?: string; items: Item[]; ratio: string; mark?: string;
+}
+const p = Astro.props;
+---
+<Base title={p.title} description={p.description}>
+  <div class="craft">
+    <section class="wrap c-hero">
+      <div>
+        <a class="back" href="/about">← About</a>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h1>{p.heading}</h1>
+        <p class="lede">{p.intro}</p>
+        <a class="btn primary" href={p.latest.href} target="_blank" rel="noopener">{p.latest.label} <span aria-hidden="true">↗</span></a>
+      </div>
+      <img class="hero-img" src={p.hero.src} alt={p.hero.alt} />
+    </section>
+
+    <section class="wrap story">
+      {p.mark && <img class="mark" src={p.mark} alt="" width="96" height="96" />}
+      <div class="prose">{p.story.map((t) => <p>{t}</p>)}</div>
+    </section>
+
+    <section class="wrap gallery-wrap" aria-labelledby="g-h">
+      <h2 id="g-h">{p.galleryTitle}</h2>
+      {p.galleryNote && <p class="muted g-note">{p.galleryNote}</p>}
+      <ul class="gallery" style={`--ratio:${p.ratio}`}>
+        {p.items.map((it) => (
+          <li>
+            <a href={it.href ?? it.src} target={it.href ? '_blank' : undefined} rel={it.href ? 'noopener' : undefined}>
+              <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
+              {it.href && <span class="tag">View on Etsy ↗</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="studio">
+      <div class="wrap studio-grid">
+        <div>
+          <p class="eyebrow">Studio</p>
+          <h2>{p.studio.heading}</h2>
+          {p.studio.text.map((t) => <p>{t}</p>)}
+          <a class="btn" href="#contact">Let’s connect</a>
+        </div>
+        {p.studio.image && <img src={p.studio.image.src} alt={p.studio.image.alt} loading="lazy" />}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .craft { padding-bottom: 0; }
+  .c-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 8vw, 104px) clamp(32px, 5vw, 64px); }
+  .back { display: inline-block; font-size: var(--step--1); color: var(--ink-2); text-decoration: none; margin-bottom: 24px; }
+  h1 { font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 18ch; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); line-height: 1.55; margin: 20px 0 28px; max-width: 48ch; }
+  .hero-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 60px -36px rgba(0,0,0,0.45); }
+  .story { display: flex; gap: 28px; align-items: flex-start; padding-block: clamp(24px, 4vw, 48px); border-top: 1px solid var(--line); }
+  .story .mark { width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0; }
+  .story .prose { max-width: 68ch; }
+  .story p { font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
+  .story p + p { margin-top: 1em; }
+  .gallery-wrap { padding-block: clamp(40px, 6vw, 80px); }
+  .gallery-wrap h2 { font-size: var(--step-3); }
+  .g-note { margin-top: 8px; }
+  .gallery { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .gallery a { position: relative; display: block; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .gallery img { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; transition: transform 0.5s var(--ease); }
+  .gallery a:hover img { transform: scale(1.04); }
+  .gallery .tag { position: absolute; left: 10px; bottom: 10px; font-size: 0.72rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #111; opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s; }
+  .gallery a:hover .tag, .gallery a:focus-visible .tag { opacity: 1; transform: none; }
+  .studio { background: #1d1f22; color: #f6f5f1; padding-block: clamp(56px, 8vw, 104px); }
+  .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .studio .eyebrow { color: #9fb4ff; }
+  .studio h2 { font-size: var(--step-3); margin: 10px 0 18px; max-width: 20ch; }
+  .studio p { color: #c9c9c4; line-height: 1.6; max-width: 56ch; }
+  .studio p + p { margin-top: 1em; }
+  .studio .btn { margin-top: 24px; color: #fff; border-color: rgba(255,255,255,0.35); background: transparent; }
+  .studio img { width: 100%; border-radius: var(--radius); aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (max-width: 860px) { .c-hero, .studio-grid { grid-template-columns: 1fr; } .story { flex-direction: column; } }
+</style>

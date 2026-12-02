@@ -4,8 +4,6 @@ dist/
 .DS_Store
 .claude/
 
-# Resume has a phone number; kept out of Git until a web version is chosen
-public/resume.pdf
 
 # Password-protected World Bank case: plaintext stays local, only the
 # encrypted src/data/locked/world-bank.json is committed. Run `npm run lock` after edits.

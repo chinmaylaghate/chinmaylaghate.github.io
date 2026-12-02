@@ -1,0 +1,59 @@
+---
+// Moved from the old Squarespace page chinmaylaghate.com/leather-goods (same URL, so old links keep working).
+// The old page's top and studio photos were Unsplash stock; this page uses Chinmay's own work instead.
+import CraftPage from '../components/CraftPage.astro';
+const d = '/img/craft/leather/';
+const list: [string, string][] = [
+  ['img_7010', 'A worn tan leather wallet with white stitching.'],
+  ['img_7009', 'Tan leather wallet holding cash and cards.'],
+  ['img_7008', 'Tan leather wallet holding two cards.'],
+  ['img_7007', 'Tan leather wallet with white stitching holding a white card.'],
+  ['img_7006', 'Green leather wallet with white stitching.'],
+  ['img_7005', 'Open brown leather wallet with an embossed logo and interior pockets.'],
+  ['img_7004', 'Open brown leather wallet.'],
+  ['img_7003', 'Open brown leather wallet, another angle.'],
+  ['img_7002', 'Brown leather wallet with white stitching.'],
+  ['img_7001', 'Small brown leather key holder with a snap closure.'],
+  ['img_6999', 'Brown leather wallet with a strap and brass snap buttons.'],
+  ['img_6998', 'Brown leather wallet with brass snaps.'],
+  ['img_6997', 'Brown leather wallet with a clip.'],
+  ['img_6996', 'Brown leather key pouch with stamped text and logo.'],
+  ['img_6995', 'Brown leather wallet with a circular embossed logo.'],
+  ['img_6994', 'Brown leather key holder with a circular embossed logo.'],
+  ['img_6993', 'Brown leather wallet with white stitching on dark woven fabric.'],
+  ['img_6992', 'Brown leather wallet with white stitching.'],
+  ['img_6991', 'Leather key holder with four brass snaps.'],
+  ['img_6988', 'Brown leather wallet with a snap closure.'],
+  ['img_6990', 'Small leather pouch with brass hardware.'],
+  ['img_6987', 'Small brown leather wallet with brass snap buttons.'],
+  ['img_6989', 'Leather key holder with brass hardware.'],
+  ['img_6984', 'Brown leather wallet with a brass snap button.'],
+  ['img_6985', 'Brown leather wallet with an embossed logo.'],
+  ['img_6983', 'Leather wallet with orange and red panels.'],
+  ['img_6986', 'Brown leather wallet with a front zip pocket.'],
+];
+const items = list.map(([f, alt]) => ({ src: `${d}${f}.webp`, alt }));
+---
+<CraftPage
+  title="Leather goods · Chinmay Laghate"
+  description="Handcrafted leather wallets, key holders and pouches by Chinmay Laghate, under the ideaz-on-hide name."
+  eyebrow="Leather goods · ideaz-on-hide"
+  heading="Discover the elegance & convenience of premium handcrafted leather products."
+  intro="Welcome to ideaz-on-hide, where passion meets leather, and artistry meets functionality."
+  hero={{ src: d + 'img_7005.webp', alt: 'Open brown leather wallet with an embossed logo, handcrafted by Chinmay Laghate.' }}
+  latest={{ label: 'Latest work', href: 'https://sites.google.com/view/ideazonhide/products' }}
+  mark={d + 'logo.webp'}
+  story={['Chinmay is a product designer and is an artist at heart. In addition to designing, Chinmay enjoys exploring the artistic side of life through painting, woodwork, and leatherwork.']}
+  galleryTitle="Handcrafted pieces"
+  galleryNote="Wallets, key holders and pouches, cut and stitched by hand. Select a photo to see it full size."
+  items={items}
+  ratio="9 / 16"
+  studio={{
+    heading: 'Come see the work',
+    text: [
+      'We value your interest and welcome the opportunity to engage, collaborate, and share in the beauty of creative expression. Here, you’ll find various ways to reach out, connect, and become a part of our artistic journey.',
+      'For those seeking a more immersive experience, we occasionally open our studio doors to art lovers like yourself. Come witness the creative process firsthand, explore our latest works, and share in the energy that fuels our artistic endeavours.',
+    ],
+    image: { src: d + 'img_6995.webp', alt: 'Brown leather wallet with white stitching and a circular embossed logo.' },
+  }}
+/>

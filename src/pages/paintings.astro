@@ -1,0 +1,45 @@
+---
+// Moved from the old Squarespace page chinmaylaghate.com/paintings (same URL, so old links keep working).
+import CraftPage from '../components/CraftPage.astro';
+const d = '/img/craft/paintings/';
+const etsy = (id: string) => `https://ideazoncanvas.etsy.com/listing/${id}`;
+const items = [
+  { src: d + '25.webp', href: etsy('4362702619'), alt: 'Abstract purple and pink painting above three potted plants and a geometric rug in a modern living space.' },
+  { src: d + '23.webp', href: etsy('4362696688'), alt: 'Narrow vertical blue abstract painting above a wooden desk, chair and small white lamp.' },
+  { src: d + '20.webp', href: etsy('4362695548'), alt: 'Abstract painting in red, orange and black above two mustard armchairs against a white brick wall.' },
+  { src: d + '17.webp', href: etsy('4362693870'), alt: 'Colourful abstract painting above a wooden desk with a lamp and a vase of dried grass.' },
+  { src: d + '15.webp', href: etsy('4362692170'), alt: 'Painting above a white sofa with green pillows, a small coffee table and large houseplants.' },
+  { src: d + '13.webp', href: etsy('4362689772'), alt: 'Abstract pink and purple painting above a wooden desk and chair with a lamp and dried plants.' },
+  { src: d + '10.webp', href: etsy('4362682282'), alt: 'Abstract painting above three large potted plants and a black and white geometric rug.' },
+  { src: d + '8.webp', href: etsy('4359063908'), alt: 'Red and black abstract painting on a white wall beside a tall plant on a wooden chair.' },
+  { src: d + '6.webp', href: etsy('4359063278'), alt: 'Abstract painting in red, black and orange on a light grey wall with a plant on a wooden chair.' },
+  { src: d + '4.webp', href: etsy('4359059154'), alt: 'Large blue Buddha painting on a yellow wall beside a side table, a vase of branches and a white chair.' },
+  { src: d + '2.webp', href: etsy('4359057972'), alt: 'Colourful abstract painting above a beige sofa with green pillows and a large leafy plant.' },
+];
+---
+<CraftPage
+  title="Paintings · Chinmay Laghate"
+  description="Calligraphic and abstract paintings by Chinmay Laghate: Devanagari letters and the OM symbol in acrylic and mixed media."
+  eyebrow="Calligraphic paintings · ideazoncanvas"
+  heading="An expression on canvas with various techniques using multi-media"
+  intro="An ongoing exploration of the intersection between art and life, a testament to the power of visual expression to transcend language and culture."
+  hero={{ src: d + 'img_5017.webp', alt: 'A calligraphic painting by Chinmay Laghate.' }}
+  latest={{ label: 'Latest work', href: 'https://sites.google.com/view/ideazoncanvas/work' }}
+  story={[
+    'Chinmay is a product designer and is an artist at heart. In addition to designing, Chinmay enjoys exploring the artistic side of life through painting, woodwork, and leatherwork.',
+    'He was captivated by the sound and form of the symbol ‘OM’ (ॐ, ओम्), the sound from which the universe was born. He endeavored to convey the immense power of this spiritual symbol through colors, brush strokes, and various tools in his artwork.',
+    'He perceives calligraphy as a form of expression. These expressions of Devnagri (Script) letters possess power and beauty in their vertical, horizontal, and angular lines, as well as their continuity. He has attempted to convey a message and express emotions through the use of these written characters, and he has experienced a profound connection with the higher power.',
+  ]}
+  galleryTitle="Paintings"
+  galleryNote="Each painting links to its listing on Etsy."
+  items={items}
+  ratio="1"
+  studio={{
+    heading: 'From Pune to the canvas',
+    text: [
+      'Born in the vibrant city of Maharashtra, Pune, Chinmay’s artistic journey began at an early age, nurtured by his family’s deep appreciation for culture and creativity.',
+      'From his earliest experiments with acrylic and canvas to his formal training at the renowned School of Fine Arts in Pune, Chinmay’s passion for art has been a constant thread in his life. His studies allowed him to explore a diverse range of mediums, from acrylic painting to other natural materials, and ignited a curiosity for the interplay of color, form, and emotion.',
+    ],
+    image: { src: d + 'img_4157.webp', alt: 'Art studio with an easel holding a blank canvas, art supplies on the floor and a wall of framed paintings and drawings.' },
+  }}
+/>
