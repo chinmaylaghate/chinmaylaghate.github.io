@@ -5,13 +5,13 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f6f5f1;
+  --bg: #f7f7f8;
   --surface: #ffffff;
-  --surface-2: #efede7;
+  --surface-2: #efeff1;
   --ink: #121211;
   --ink-2: #55534e;
   --ink-3: #85827a;
-  --line: #e2dfd7;
+  --line: #e4e4e7;
   --accent: #2b4eff;
   --accent-ink: #1d3be0;
   --on-accent: #ffffff;
