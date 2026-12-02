@@ -1,0 +1,64 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { cases } from '../../data/cases';
+const c = cases.find((x) => x.slug === 'compas')!;
+---
+<CaseStudy c={c}>
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Context</p>
+      <h2>Modernising the tool staff use to manage every customer policy.</h2>
+      <div class="prose">
+        <p>COMPAS is the web application a leading US insurer uses to manage and store customer details. It was built nearly 30 years ago with JSP views, and every team had added screens in its own way.</p>
+        <p>I led a team of four designers to create a design system, then designed and documented more than 380 screens on top of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Approach</p>
+      <h2>Journeys first, then the system, then the screens.</h2>
+      <div class="three">
+        <div class="tile"><h3>Journey mapping</h3><p>Mapped how each role used the application to find their pain points.</p></div>
+        <div class="tile"><h3>Atomic foundations</h3><p>Colour, effects, icons, type and spacing as one source of truth for design and engineering.</p></div>
+        <div class="tile"><h3>Layouts with stakeholders</h3><p>Sketched how search, details panels and controls coexist across very different screens.</p></div>
+      </div>
+      <figure class="shot"><img src="/img/compas/P9.webp" alt="COMPAS component library" loading="lazy" /><figcaption>The component library.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Key decision</p>
+      <h2>Fixing the data table, where staff spend their day.</h2>
+      <div class="prose" style="max-width:62ch">
+        <p>Action buttons sat in different places on every table, and frequent actions needed long horizontal scrolls. I tested four patterns with users:</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pattern</th><th>What we learned</th></tr></thead>
+          <tbody>
+            <tr><td>Card action buttons</td><td>Quick access, but cluttered and spread across the screen</td></tr>
+            <tr><td>Link list component</td><td>Grouped actions were easier to discover</td></tr>
+            <tr><td>Frozen action column</td><td>View and Print stay visible while scrolling; tested best for efficiency</td></tr>
+            <tr><td>Hide empty columns</td><td>Dense tables became easier to read and personalise</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="max-width:62ch;margin-top:24px"><p>The frozen column combined with hide-empty-columns became the standard across fulfilment screens.</p></div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Outcome</p>
+      <h2>One system for a sprawling product.</h2>
+      <div class="metrics">
+        <div><strong>380+</strong><span>screens designed and documented</span><em>Shipped</em></div>
+        <div><strong>4</strong><span>designers working from one library</span><em>Shipped</em></div>
+        <div><strong>1</strong><span>design engineer bridging Figma and code</span><em>Shipped</em></div>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

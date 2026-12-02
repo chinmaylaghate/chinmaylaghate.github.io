@@ -1,0 +1,25 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import LockGate from '../../components/LockGate.astro';
+import { cases } from '../../data/cases';
+import payload from '../../data/locked/world-bank.json';
+const c = cases.find((x) => x.slug === 'world-bank')!;
+
+// The body lives in src/private (gitignored). Dev shows it as is; `npm run lock`
+// builds it once with LOCK_EXPORT=1 and encrypts it into src/data/locked/world-bank.json.
+// Every normal build (including GitHub Actions) ships only the encrypted payload.
+const bodies = import.meta.glob('../../private/WorldBankBody.astro', { eager: true });
+const Body = (Object.values(bodies)[0] as { default?: any } | undefined)?.default;
+const mode = import.meta.env.DEV && Body ? 'open' : process.env.LOCK_EXPORT && Body ? 'export' : 'locked';
+---
+<CaseStudy c={c} noindex>
+  {mode === 'open' && <Body />}
+  {mode === 'export' && (
+    <Fragment>
+      <template data-lock-start></template>
+      <Body />
+      <template data-lock-end></template>
+    </Fragment>
+  )}
+  {mode === 'locked' && <LockGate payload={payload} />}
+</CaseStudy>

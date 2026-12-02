@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+const roles = [
+  { r: 'Senior Product Designer', c: 'JPMorganChase', d: 'Apr 2026 to now' },
+  { r: 'Senior Product Designer', c: 'The World Bank Group', d: 'Aug 2022 to Apr 2026' },
+  { r: 'User Experience Lead', c: 'UnitedHealthcare', d: 'Aug 2020 to Jul 2022' },
+  { r: 'User Experience Lead', c: 'Discover Financial Services', d: 'Oct 2019 to Aug 2020' },
+  { r: 'User Experience Designer', c: 'Cognizant Technology Solutions', d: 'Oct 2014 to Sep 2019' },
+  { r: 'Senior Graphic and Web Designer', c: 'Agencies in Pune, India', d: '2006 to 2014' },
+];
+---
+<Base title="About · Chinmay Laghate">
+  <section class="wrap about">
+    <div class="intro">
+      <p class="eyebrow">About</p>
+      <h1>Hello, I’m Chinmay.</h1>
+      <p class="lede">I’m a Senior Product Designer in the San Francisco Bay Area. I make complex financial, healthcare and data products feel clear, build the systems that keep teams consistent, and in 2026 I started shipping my own native apps.</p>
+    </div>
+    <img class="portrait" src="/img/me/portrait.webp" alt="Portrait of Chinmay Laghate" width="900" height="900" />
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2">Experience</h2>
+    <ol class="roles">
+      {roles.map((x) => <li><span class="d">{x.d}</span><b>{x.r}</b><span class="muted">{x.c}</span></li>)}
+    </ol>
+    <p class="note">Client engagements from 2014 onward were delivered through Cognizant Technology Solutions.</p>
+    <a class="btn" href="/resume.pdf">Download resume (PDF)</a>
+  </section>
+
+  <section class="wrap section craft">
+    <h2 class="h2">Away from the pixels</h2>
+    <p class="muted">I unwind with acrylic paint, calligraphy, leather goods and woodwork. These moments remind me that design can be felt as much as it is seen.</p>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; padding-block: clamp(56px, 9vw, 112px) 0; }
+  h1 { font-size: var(--step-5); margin-top: 16px; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 24px; max-width: 52ch; }
+  .portrait { border-radius: var(--radius); aspect-ratio: 1; object-fit: cover; }
+  .h2 { font-size: var(--step-3); margin-bottom: 28px; }
+  .roles { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .roles li { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .note { margin: 20px 0 24px; font-size: var(--step--1); color: var(--ink-3); }
+  .d { color: var(--ink-3); font-size: var(--step--1); }
+  .craft p { max-width: 60ch; font-size: var(--step-1); }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .roles li { grid-template-columns: 1fr; gap: 2px; } }
+</style>

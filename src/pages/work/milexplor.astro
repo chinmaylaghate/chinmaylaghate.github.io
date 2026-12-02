@@ -1,0 +1,138 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Decisions from '../../components/Decisions.astro';
+import FogDemo from '../../components/FogDemo.astro';
+import { cases } from '../../data/cases';
+const c = cases.find((x) => x.slug === 'milexplor')!;
+
+const decisions = [
+  {
+    t: 'Fog of war as the core metaphor',
+    options: 'A heat map of trips, a list of totals, or a map that starts covered and clears wherever you have been.',
+    choice: 'The map starts in fog. Every road you travel clears it, and each trip ends with a count of <strong>new miles</strong> you had never travelled before.',
+    why: 'Totals reward repetition. New miles reward exploring, which is the feeling people describe when they talk about a great drive or walk.',
+    trade: 'Hard to build well. Routes become map cells, cells merge into one fog shape, and the first version hid too much of the map, so I cut fog opacity by 40% after real-device use.',
+  },
+  {
+    t: 'Hold to end, never tap',
+    options: 'A normal End button, a confirmation dialog, or a press-and-hold gesture.',
+    choice: 'Ending a trip takes a <strong>press and hold</strong>. Pause and resume are a tap.',
+    why: 'Phones sit in mounts and pockets. A bump should never end a trip, and a confirmation dialog is one more thing to read on the road.',
+    trade: 'Slightly slower to end on purpose, explained once in the live trip screen.',
+  },
+  {
+    t: 'Native iOS 26 over a custom look',
+    options: 'A branded custom tab bar and controls, or Apple’s Liquid Glass components with the brand used sparingly.',
+    choice: 'Native tab bar with Start in its own glass circle. I tried a solid blue Start button for more emphasis, then <strong>put the native glass back</strong> after seeing both on a device.',
+    why: 'The native control already reads as the primary action and stays consistent with the rest of iOS, including accessibility and motion settings.',
+    trade: 'Less brand colour in the chrome, so brand lives in the map, route glow and share cards instead.',
+  },
+  {
+    t: 'No account, and sharing as the growth loop',
+    options: 'Accounts with a social feed, or everything on the phone with beautiful cards people share where they already are.',
+    choice: 'No login and no server. Trips stay on the phone, and every trip or total becomes a <strong>share card</strong> for Messages and Instagram.',
+    why: 'Location history is sensitive. Removing the account removes the biggest trust question and the cost of running a backend.',
+    trade: 'No cross-device sync in version 1, and no built-in community. Backup and restore covers phone changes.',
+  },
+];
+---
+<CaseStudy c={c}>
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Context</p>
+      <h2>Mileage apps feel like tax tools.</h2>
+      <div class="prose">
+        <p>Fitness and mileage trackers log distance, but nothing shows how much of your world you have actually seen. People who love weekend drives, long walks and rides had no reward for going somewhere new.</p>
+        <p>The pitch I wrote on day one: <b>every road you travel lights up your map.</b> The core loop is short on purpose: start, record, end, see your new miles, share.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">The loop</p>
+      <h2>Record, reveal, share. No setup.</h2>
+      <div class="screens">
+        <figure><img src="/img/milexplor/p-live.webp" alt="Live trip recording screen" loading="lazy" width="640" height="1308" /><figcaption><b>1 · Record</b>Pick Drive, Walk or Cycle, then put the phone away.</figcaption></figure>
+        <figure><img src="/img/milexplor/p-parkday.webp" alt="Trip summary with new miles" loading="lazy" width="640" height="1308" /><figcaption><b>2 · The reward</b>New miles, route, stats and badges in one story.</figcaption></figure>
+        <figure><img src="/img/milexplor/p-map.webp" alt="Explored map with fog cleared along routes" loading="lazy" width="640" height="1308" /><figcaption><b>3 · The map grows</b>The fog clears along every new road.</figcaption></figure>
+        <figure><img src="/img/milexplor/p-share.webp" alt="Share card options" loading="lazy" width="640" height="1308" /><figcaption><b>4 · Share</b>Cards for Messages and Instagram.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Try it</p>
+      <h2>Clear the fog yourself.</h2>
+      <div class="prose" style="max-width:62ch"><p>A simplified version of the explored map. Drag a route across the city, or play a sample trip, and watch the new miles add up. Only roads you have never travelled count.</p></div>
+      <FogDemo />
+    </div>
+  </section>
+
+  <Decisions title="Four calls that make it feel like exploring." items={decisions} />
+
+  <section class="block band">
+    <div class="wrap split">
+      <div>
+        <p class="label">Craft details</p>
+        <h2>The trip summary is the wow moment, so it got the most design time.</h2>
+        <div class="prose">
+          <p>The summary leads with new miles, then the route, then stats. Badges spin in 3D when you unlock one, inspired by Apple Fitness awards, and fall back to a simple fade when Reduce Motion is on.</p>
+          <p>Eight map looks, two free and six Pro, let people make their explored world their own.</p>
+        </div>
+      </div>
+      <div class="phone-shot"><img src="/img/milexplor/p-badges.webp" alt="Badges screen" loading="lazy" width="640" height="1308" /></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Beyond the phone</p>
+      <h2>Apple Watch and CarPlay, designed for a glance.</h2>
+      <div class="two">
+        <div class="tile"><h3>Apple Watch</h3><p>Start a walk or ride with the phone at home, feel a tap on your wrist on a road you have never travelled, and save workouts to Apple Health.</p></div>
+        <div class="tile"><h3>CarPlay</h3><p>A Drive screen made for a glance: start, live miles and end. Everything else waits until you have parked.</p></div>
+      </div>
+      <img class="wide-shot" src="/img/milexplor/carplay.webp" alt="Milexplor on CarPlay" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Iteration</p>
+      <h2>Real roads found what the simulator never did.</h2>
+      <div class="three">
+        <div class="tile reveal"><h3>Share crashed, but only on a phone</h3><p>A file was still being written when the share sheet opened. Fixed at the root, and the lesson became a rule: when a bug shows only on the phone, log it on the phone.</p></div>
+        <div class="tile reveal"><h3>Fixed chrome, glass fade</h3><p>Close, the date pill and the main button stay put while the story scrolls under a soft glass blur, so actions never move.</p></div>
+        <div class="tile reveal"><h3>Every way in can be the only way in</h3><p>A widget tap could open a screen with nothing behind it, so Close failed. Every screen now has a safe home underneath.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Outcomes</p>
+      <h2>Built in four weeks, with targets set for Pro.</h2>
+      <div class="metrics">
+        <div><strong>~4 weeks</strong><span>from first commit (16 Oct) to the Pro-ready build (14 Nov)</span><em>Build fact</em></div>
+        <div><strong>128</strong><span>commits across 15+ build phases</span><em>Build fact</em></div>
+        <div><strong>3</strong><span>surfaces: iPhone, Apple Watch, CarPlay</span><em>Shipped</em></div>
+        <div><strong>≥ 20%</strong><span>day 7 retention</span><em>Target</em></div>
+        <div><strong>≥ 8%</strong><span>paywall views to trial starts</span><em>Target</em></div>
+        <div><strong>≥ 99%</strong><span>crash-free users</span><em>Target</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Reflection</p>
+      <h2>What I would do differently.</h2>
+      <div class="prose">
+        <p><b>Test the fog with people earlier.</b> The metaphor landed, but its intensity was tuned on my own phone. A five-person test before launch would have caught the opacity issue sooner.</p>
+        <p><b>Screenshot native controls before restyling them.</b> My blue Start button looked right in Figma and wrong on a real iPhone. Native first, then earn any deviation.</p>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

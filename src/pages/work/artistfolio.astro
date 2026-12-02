@@ -1,0 +1,121 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Decisions from '../../components/Decisions.astro';
+import { cases } from '../../data/cases';
+const c = cases.find((x) => x.slug === 'artistfolio')!;
+
+const decisions = [
+  {
+    t: 'Guest browsing: look first, sign in never',
+    options: 'Require an account to browse, or let anyone explore and only ask for identity when they publish.',
+    choice: 'Collectors browse as a guest. Saves and follows live in their <strong>private iCloud</strong>, so there is still no sign-up form.',
+    why: 'Art discovery starts with curiosity. A login wall loses people before they see a single piece.',
+    trade: 'Fewer known users to message or re-engage. Artists see totals, not who viewed.',
+  },
+  {
+    t: 'See it on your wall, at real size',
+    options: 'Bigger photos and dimensions in text, or an AR preview that places the piece on a real wall.',
+    choice: 'Tap <strong>View on Wall</strong>, point the camera, and the piece appears at its real size before anyone writes to the artist.',
+    why: 'A common reason people hesitate to buy art online is not knowing how it will look in their own space.',
+    trade: 'Artists must enter accurate dimensions, so the publish flow asks for them clearly.',
+  },
+  {
+    t: 'A studio artists can use in minutes',
+    options: 'A full storefront builder, or a focused publish flow: photos, title, price.',
+    choice: 'One <strong>Studio</strong> to publish and manage every listing, with price on request, series and size added after artists asked for them.',
+    why: 'Most independent artists already sell on Instagram. The studio has to be faster than a post.',
+    trade: 'Less storefront customisation in version 1.',
+  },
+  {
+    t: 'Safety designed in, not bolted on',
+    options: 'Moderate later when there is a problem, or design for user-generated content from the start.',
+    choice: '<strong>Report and block</strong> on every artwork and profile, a 13+ rating, and no in-app messaging to moderate.',
+    why: 'App Review requires it for user content, and trust is the whole product.',
+    trade: 'Conversations move to email, Instagram or WhatsApp, outside our view.',
+  },
+];
+---
+<CaseStudy c={c}>
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Context</p>
+      <h2>Great art, stuck between two kinds of friction.</h2>
+      <div class="prose">
+        <p>Independent artists need buyers but give up a large share of each sale to galleries and marketplaces. Collectors find work they love on social media, then hesitate: they cannot tell how it will look at home, or how to reach the artist.</p>
+        <p>The opportunity was a calm place where art finds its wall, and where the artist keeps the sale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">The biggest decision</p>
+      <h2>What I cut from the first plan.</h2>
+      <div class="prose" style="max-width:62ch"><p>The first technical plan described a full commerce platform. Before building, I asked what a first version needed to prove: that collectors and artists would connect. Everything that did not serve that went.</p></div>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Area</th><th>First plan</th><th>Shipped</th></tr></thead>
+          <tbody>
+            <tr><td>Payments</td><td class="cut">Stripe checkout, cart and orders</td><td>No payments in the app; buyers and artists deal directly</td></tr>
+            <tr><td>Messaging</td><td class="cut">In-app messages to moderate</td><td>Direct contact by email, Instagram, WhatsApp or the artist's site</td></tr>
+            <tr><td>Accounts</td><td class="cut">Email, Apple and Google sign-in</td><td>Guest browsing; private iCloud for saves</td></tr>
+            <tr><td>Backend</td><td class="cut">Firebase plus Supabase</td><td>Apple CloudKit, no servers to run</td></tr>
+            <tr><td>Authenticity</td><td class="cut">Blockchain certificates</td><td>Artist profiles, links and reviews</td></tr>
+            <tr><td>Tracking</td><td class="cut">Analytics and crash SDKs</td><td>No ads, no trackers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="max-width:62ch;margin-top:24px"><p><b>Why it worked:</b> payments bring fees, disputes, tax and store rules before a single sale is proven. Cutting them made the product easier to trust, easier to explain in one line, and shippable by one designer with an AI engineer.</p></div>
+    </div>
+  </section>
+
+  <Decisions title="Four calls that build trust on both sides." items={decisions} />
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">The experience</p>
+      <h2>From first look to talking to the artist.</h2>
+      <div class="screens">
+        <figure><img src="/img/artistfolio/screen-01_home.webp" alt="Home with featured collections and artists" loading="lazy" width="507" height="1100" /><figcaption><b>Discover</b>Collections, featured artists and new work.</figcaption></figure>
+        <figure><img src="/img/artistfolio/screen-02_search.webp" alt="Search by style, medium and artist" loading="lazy" width="507" height="1100" /><figcaption><b>Search</b>By style, medium or artist.</figcaption></figure>
+        <figure><img src="/img/artistfolio/screen-03_detail.webp" alt="Artwork detail with View on Wall" loading="lazy" width="507" height="1100" /><figcaption><b>Decide</b>View on Wall, then contact the artist.</figcaption></figure>
+        <figure><img src="/img/artistfolio/screen-04_studio.webp" alt="Artist studio with listings" loading="lazy" width="507" height="1100" /><figcaption><b>Studio</b>Publish and manage in minutes.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Iteration</p>
+      <h2>Two updates in the first week, shaped by how artists really sell.</h2>
+      <div class="two">
+        <div class="tile reveal"><h3>1.1 · Selling tools</h3><p>Make an Offer and Ask for Price open Mail or WhatsApp with the message filled in. Price on request, phone and WhatsApp contact, care notes, and series and size filters.</p></div>
+        <div class="tile reveal"><h3>1.2 · Out in the world</h3><p>Universal links and QR labels for pieces shown at physical exhibitions, artist reviews, and view, like and follower counts so artists see interest grow.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Outcomes</p>
+      <h2>Live, with the business model as the headline.</h2>
+      <div class="metrics">
+        <div><strong>0%</strong><span>commission; artists keep every sale</span><em>Shipped</em></div>
+        <div><strong>Nov 2026</strong><span>1.0 approved and live on the App Store</span><em>Shipped</em></div>
+        <div><strong>2</strong><span>updates built and in TestFlight within a week of launch</span><em>Build fact</em></div>
+      </div>
+      <div class="prose" style="max-width:62ch;margin-top:24px"><p>Next I am measuring what matters for a marketplace: artists who publish a second piece, and contacts sent per active collector.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Reflection</p>
+      <h2>What I would do differently.</h2>
+      <div class="prose">
+        <p><b>Recruit artists before launch.</b> A marketplace is empty until both sides arrive. I would line up a founding group of artists so the first collectors see a full gallery.</p>
+        <p><b>Plan the data model with the store.</b> CloudKit can add fields but never remove them, so each release now starts with a schema review.</p>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

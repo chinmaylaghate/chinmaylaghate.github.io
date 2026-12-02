@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { byOrder, more, cases } from '../data/cases';
+
+const shipped = cases.filter((c) => c.kind === 'Shipped product');
+const employers = ['JPMorganChase', 'The World Bank Group', 'UnitedHealthcare', 'Discover', 'Cognizant'];
+const principles = [
+  { k: 'Clarity first', v: 'Dense financial and data products made calm and scannable, without hiding what experts need.' },
+  { k: 'Systems that scale', v: 'Design systems with governance and an engineering partner, so teams ship faster and stay consistent.' },
+  { k: 'Design that ships', v: 'I prototype, direct AI engineers and take products through TestFlight and App Review myself.' },
+];
+---
+<Base title="Chinmay Laghate · Senior Product Designer">
+  <!-- Hero -->
+  <section class="hero wrap">
+    <p class="eyebrow">Senior Product Designer · San Francisco Bay Area</p>
+    <h1>
+      I bring clarity to complex <em class="serif">financial and data</em> products, and I ship them.
+    </h1>
+    <p class="lede">
+      A decade-plus designing for banks, healthcare and the World Bank, from design systems to data-heavy tools.
+      In 2026 I designed and launched three native Apple apps, with AI as my engineering partner.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See selected work <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="proof">
+      <span class="eyebrow">Designed for</span>
+      <ul>{employers.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- Shipped strip -->
+  <section class="shipped wrap" aria-labelledby="shipped-h">
+    <div class="shipped-head">
+      <h2 id="shipped-h" class="eyebrow">Shipped in 2026, live on the App Store</h2>
+    </div>
+    <ul class="apps">
+      {shipped.map((c) => (
+        <li style={`--a:${c.theme.accent}`}>
+          <a href={`/work/${c.slug}`}>
+            <img src={c.icon} alt="" width="56" height="56" />
+            <span class="app-text">
+              <strong>{c.name}</strong>
+              <span>{c.platforms.join(' · ')}</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="section wrap" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <p class="muted head-note">Five case studies. Each opens with a 30-second summary.</p>
+    </div>
+    <div class="cards">
+      {byOrder.map((c, i) => <CaseCard c={c} index={i} />)}
+    </div>
+  </section>
+
+  <!-- More work -->
+  <section class="section more wrap" aria-labelledby="more-h">
+    <div class="section-head">
+      <h2 id="more-h">More work</h2>
+    </div>
+    <ul class="more-grid">
+      {more.map((m) => (
+        <li class="reveal">
+          <Fragment>
+            {m.href ? (
+              <a href={m.href} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
+                <div class="thumb"><img src={m.image} alt="" loading="lazy" decoding="async" /></div>
+                <p class="eyebrow">{m.tag}</p>
+                <h3>{m.name} <span class="muted client">· {m.client}</span></h3>
+                <p class="muted">{m.line}</p>
+              </a>
+            ) : (
+              <div class="static">
+                <div class="thumb"><img src={m.image} alt="" loading="lazy" decoding="async" /></div>
+                <p class="eyebrow">{m.tag}</p>
+                <h3>{m.name} <span class="muted client">· {m.client}</span></h3>
+                <p class="muted">{m.line} Walkthrough on request.</p>
+              </div>
+            )}
+          </Fragment>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- How I work -->
+  <section class="section how" aria-labelledby="how-h">
+    <div class="wrap how-grid">
+      <div>
+        <p class="eyebrow">How I work</p>
+        <h2 id="how-h">Strategy, craft and the last mile, <em class="serif">in one person.</em></h2>
+        <a class="btn" href="/ai">How I work with AI <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ol>
+        {principles.map((p, i) => (
+          <li class="reveal"><span class="n">0{i + 1}</span><div><h3>{p.k}</h3><p class="muted">{p.v}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(56px, 10vw, 128px) clamp(40px, 6vw, 72px); }
+  .hero h1 { font-size: var(--step-5); max-width: 15ch; margin-top: 20px; font-weight: 600; letter-spacing: -0.035em; }
+  .hero h1 .serif { font-size: 1.08em; letter-spacing: -0.02em; color: var(--accent); }
+  .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 56ch; margin-top: 28px; line-height: 1.5; }
+  .cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .proof { margin-top: clamp(56px, 8vw, 96px); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+  .proof ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0; padding: 0; }
+  .proof li { font-family: var(--f-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em; color: var(--ink-2); }
+
+  .shipped-head { margin-bottom: 16px; }
+  .shipped h2 { font-size: var(--step--1); }
+  .apps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .apps a { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 0.2s, transform 0.3s var(--ease); }
+  .apps a:hover { border-color: var(--a); transform: translateY(-2px); }
+  .apps img { width: 52px; height: 52px; border-radius: 12px; }
+  .app-text { display: flex; flex-direction: column; flex: 1; }
+  .app-text strong { font-family: var(--f-display); font-size: var(--step-1); letter-spacing: -0.02em; }
+  .app-text span { font-size: var(--step--1); color: var(--ink-3); }
+  .apps .arrow { color: var(--a); }
+
+  .head-note { max-width: 32ch; text-align: right; }
+  .cards { display: grid; gap: clamp(20px, 3vw, 32px); }
+
+  .more-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .more-grid .static { display: flex; flex-direction: column; gap: 10px; }
+  .more-grid a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+  .thumb { border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); aspect-ratio: 1570 / 792; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .more-grid a:hover img { transform: scale(1.04); }
+  .more-grid h3 { font-size: var(--step-1); }
+  .more-grid .client { font-weight: 400; font-size: 0.85em; }
+  .more-grid p.muted { font-size: var(--step--1); line-height: 1.5; }
+
+  .how { background: var(--surface); border-block: 1px solid var(--line); }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .how h2 { font-size: var(--step-3); margin: 16px 0 28px; max-width: 16ch; }
+  .how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .how li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .how .n { font-family: var(--f-display); color: var(--accent); font-weight: 600; }
+  .how h3 { font-size: var(--step-1); margin-bottom: 6px; }
+
+  @media (max-width: 900px) {
+    .apps { grid-template-columns: 1fr; }
+    .more-grid { grid-template-columns: 1fr 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: start; }
+    .head-note { text-align: left; }
+  }
+  @media (max-width: 560px) { .more-grid { grid-template-columns: 1fr; } }
+</style>

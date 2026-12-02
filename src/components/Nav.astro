@@ -1,0 +1,48 @@
+---
+interface Props { tone?: 'light' | 'dark' }
+const { tone } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/ai', label: 'How I work with AI' },
+  { href: '/about', label: 'About' },
+];
+---
+<header class:list={['nav', tone && `on-${tone}`]}>
+  <div class="wrap nav-inner">
+    <a href="/" class="name" aria-label="Chinmay Laghate, home">
+      Chinmay Laghate<span class="role">Senior Product Designer</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path.startsWith(l.href) && l.href !== '/#work' ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+        <li><a class="cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .nav.on-dark { background: color-mix(in srgb, var(--c-bg, #000) 70%, transparent); color: #fff; border-color: rgba(255,255,255,0.12); }
+  .nav.on-light { background: color-mix(in srgb, var(--c-bg, #fff) 78%, transparent); color: var(--c-ink, var(--ink)); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .name { font-family: var(--f-display); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; display: flex; gap: 10px; align-items: baseline; }
+  .role { font-family: var(--f-text); font-weight: 400; font-size: var(--step--1); opacity: 0.6; }
+  ul { list-style: none; display: flex; gap: clamp(12px, 2.4vw, 28px); margin: 0; padding: 0; align-items: center; }
+  ul a { text-decoration: none; font-size: var(--step--1); opacity: 0.75; transition: opacity 0.2s; }
+  ul a:hover, ul a[aria-current='page'] { opacity: 1; }
+  .cta { opacity: 1 !important; padding: 8px 14px; border-radius: 999px; border: 1px solid currentColor; }
+  @media (max-width: 720px) {
+    .role { display: none; }
+    ul li:nth-child(2) { display: none; }
+  }
+</style>

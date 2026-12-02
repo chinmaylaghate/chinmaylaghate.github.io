@@ -1,0 +1,215 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { cases } from '../../data/cases';
+import VoiceDemo from '../../components/VoiceDemo.astro';
+const c = cases.find((x) => x.slug === 'keepset')!;
+
+const decisions = [
+  {
+    t: 'One noun for everything: the keeper',
+    options: 'Separate apps per category (pets, cars, home), a generic notes app, or one object that holds any kind of thing.',
+    choice: 'Every thing a person owns becomes a <strong>keeper</strong> with its own timeline of entries: voice, document, photo, note, reminder, place, link and contact.',
+    why: 'I profiled 17 competitors. Each did one slice, and none joined a timeline per thing, voice capture and reminders.',
+    trade: 'A broader idea needs explaining, so onboarding asks people to pick their first keepers in a few taps.',
+  },
+  {
+    t: 'Private by default, not private as a setting',
+    options: 'A cloud account with sync, or everything on the device with optional private iCloud.',
+    choice: 'No login, no server, no analytics. Apple’s on-device models handle transcription and suggestions. iCloud sync is opt-in.',
+    why: 'Centriq, a known appliance app, shut down and deleted accounts. On-device AI is now free and works offline.',
+    trade: 'No in-app analytics, so success is measured through App Store data and research, not tracking.',
+  },
+  {
+    t: 'AI suggests, people decide',
+    options: 'Let voice and scan fill in dates and turn on reminders, or suggest only and leave the decision to the person.',
+    choice: 'Suggestions are labelled “made on this iPhone, change anything”. No date and no reminder unless the person adds one.',
+    why: 'In the first owner round, optimistic AI defaults created reminders nobody asked for. A wrong date is worse than none.',
+    trade: 'One extra tap to set a reminder. Tests now check that “next week” in the words saves no date.',
+  },
+  {
+    t: 'Prototype in Figma Make, rebuild natively',
+    options: 'Ship the React code the prototype produced, or treat it as the source of truth for intent and rebuild in SwiftUI.',
+    choice: 'A design map tied every prototype screen to its SwiftUI version. Native patterns won where they differed: Add moved into a glass circle beside the tab bar.',
+    why: 'Native feel, Liquid Glass, widgets, Siri and one codebase for iPhone, iPad, Mac and Watch.',
+    trade: 'Rebuild time, offset by phased plans: all 14 build phases landed in 2 days.',
+  },
+];
+
+const timeline = [
+  { d: '24 Oct', t: 'Plan and design map', s: 'Research done, 14 build phases written, every prototype screen mapped to native.' },
+  { d: '25 Oct', t: 'All 14 phases built', s: 'Design system, data, screens, voice, onboarding, notifications, Pro, widgets, accessibility.' },
+  { d: '26 Oct', t: 'First TestFlight build', s: 'iCloud sync with CloudKit added the next day.' },
+  { d: '3 Nov', t: 'iPad and Mac from the same code', s: 'First build to the Friends test group.' },
+  { d: '6 Nov', t: 'Apple Watch and AI apps on Mac', s: 'Scope grew on purpose because the foundation held.' },
+  { d: '12 Nov', t: 'Mac rejected by App Review', s: 'Window could not reopen; camera asked for but never used.', miss: true },
+  { d: '15 Nov', t: 'iPad rejected', s: 'Camera opened before explaining why.', miss: true },
+  { d: '17 Nov', t: 'iPhone rejected', s: 'Paywall showed “Subscription Unavailable” to the reviewer.', miss: true },
+  { d: '18 Nov', t: 'Resubmitted, then approved', s: 'Each rejection became a design change, a test and a written lesson.' },
+];
+
+const reviews = [
+  { h: 'Camera, explained first', heard: 'After “Don’t Allow”, people were sent to Settings.', change: 'A short explanation before the camera. After a no, offer “Choose a photo” instead.' },
+  { h: 'A paywall with no dead end', heard: 'The reviewer saw “Subscription Unavailable”.', change: 'Load plans first. If none arrive, show our own page with Try again, Restore and Close.' },
+  { h: 'A Mac that behaves like a Mac', heard: 'The main window could not be reopened.', change: 'One main window in the Window menu, and every menu command works with it closed.' },
+];
+---
+<CaseStudy c={c}>
+  <!-- Context -->
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Context</p>
+      <h2>The facts of our lives are scattered.</h2>
+      <div class="prose">
+        <p>The vet record is in an email from two years ago. The car insurance PDF is somewhere in Files. The boiler service date only lives in someone’s head. When the vaccine is due or the warranty runs out, nobody can find the one thing they need.</p>
+        <p>I framed the opportunity as three questions and used them to judge every design call.</p>
+      </div>
+      <ul class="hmw">
+        <li>How might we give every thing a person owns its own timeline?</li>
+        <li>How might we make capture as fast as talking?</li>
+        <li>How might we remind people before things are due, without asking them to trust a server?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Role -->
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">How we worked</p>
+      <h2>A designer and an AI engineer, with the split written down on day one.</h2>
+      <div class="two">
+        <div class="tile">
+          <h3>Me, product owner and designer</h3>
+          <p>Vision, market research, the Figma Make prototype, every taste call, App Store Connect, testing on real devices, and the final yes on each build. I approved each phase plan before any code.</p>
+        </div>
+        <div class="tile">
+          <h3>Claude Code, engineer</h3>
+          <p>Turned the prototype into native SwiftUI, made technical calls and wrote down why, wrote 218 tests and drafted App Review replies. No task counted as done without a build, tests and a simulator check.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decisions -->
+  <section class="block">
+    <div class="wrap">
+      <p class="label">Key decisions</p>
+      <h2>Four calls that shaped the product.</h2>
+      <div class="decisions">
+        {decisions.map((d, i) => (
+          <article class="decision reveal">
+            <span class="n">{i + 1}</span>
+            <div>
+              <h3>{d.t}</h3>
+              <dl>
+                <dt>Options</dt><dd>{d.options}</dd>
+                <dt>Decision</dt><dd set:html={d.choice} />
+                <dt>Why</dt><dd>{d.why}</dd>
+                <dt>Trade-off</dt><dd>{d.trade}</dd>
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature flow -->
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Signature flow</p>
+      <h2>A voice moment: hold to talk, then decide.</h2>
+      <p class="muted" style="max-width:60ch">Live words while you speak, then on-device suggestions you can change. Capture first, organise later.</p>
+      <div class="screens">
+        <figure><img src="/img/keepset/voice-recording.webp" alt="Recording a voice moment with live transcript" loading="lazy" width="600" height="1304" /><figcaption><b>1 · Hold to talk</b>Live words as you speak.</figcaption></figure>
+        <figure><img src="/img/keepset/voice-suggestions.webp" alt="On-device suggestions for title and keeper" loading="lazy" width="600" height="1304" /><figcaption><b>2 · Suggestions</b>Made on this iPhone. Change anything.</figcaption></figure>
+        <figure><img src="/img/keepset/keeper-max.webp" alt="A pet keeper page with its timeline" loading="lazy" width="600" height="1304" /><figcaption><b>3 · Saved to the timeline</b>Playback and transcript on the keeper.</figcaption></figure>
+        <figure><img src="/img/keepset/onboarding-privacy.webp" alt="Onboarding privacy promise" loading="lazy" width="600" height="1304" /><figcaption><b>The promise first</b>Privacy before any question.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try it -->
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <p class="label">Try it</p>
+        <h2>Record a voice moment, and see what the AI will not do.</h2>
+        <div class="prose">
+          <p>Hold the button to “say” a note about Max. Keepset writes it down as you speak and suggests a title and a keeper.</p>
+          <p>Notice the reminder. The note says “next year”, but the switch stays off until you turn it on. That is decision 3 in practice: AI suggests, people decide.</p>
+        </div>
+      </div>
+      <VoiceDemo />
+    </div>
+  </section>
+
+  <!-- Plan vs reality -->
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Plan versus reality</p>
+      <h2>Design thinking draws five neat stages. Shipping loops.</h2>
+      <div class="prose"><p>The git history tells the real story. Testing became the main loop, and App Review was the strictest tester of all.</p></div>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li class:list={[t.miss && 'miss']}><time>{t.d}</time><div><b>{t.t}</b><span>{t.s}</span></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">One codebase, four platforms</p>
+      <h2>Built for each device, not stretched from the phone.</h2>
+      <img class="wide-shot" src="/img/keepset/ipad.webp" alt="Keepset on iPad with cards two across and a details panel" loading="lazy" width="1600" height="1000" />
+    </div>
+  </section>
+
+  <!-- What went wrong -->
+  <section class="block">
+    <div class="wrap">
+      <p class="label">What went wrong</p>
+      <h2>Three App Review rejections, three better designs.</h2>
+      <div class="three">
+        {reviews.map((r) => (
+          <div class="tile reveal">
+            <h3>{r.h}</h3>
+            <p><b>Heard:</b> {r.heard}</p>
+            <p style="margin-top:8px"><b>Change:</b> {r.change}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="block band">
+    <div class="wrap">
+      <p class="label">Outcomes</p>
+      <h2>What we can measure, honestly.</h2>
+      <p class="muted" style="max-width:60ch">Keepset has no analytics by design. These are delivery facts from git, TestFlight and App Store Connect.</p>
+      <div class="metrics">
+        <div><strong>25 days</strong><span>from first plan to App Review submission</span><em>Build fact</em></div>
+        <div><strong>10</strong><span>TestFlight builds across two tester groups</span><em>Build fact</em></div>
+        <div><strong>1 to 2 days</strong><span>from each rejection to a fixed build</span><em>Build fact</em></div>
+        <div><strong>218</strong><span>automated tests on iPhone, iPad and Mac</span><em>Build fact</em></div>
+        <div><strong>~18,600</strong><span>lines of Swift, no third-party packages</span><em>Build fact</em></div>
+        <div><strong>Live</strong><span>on the App Store for iPhone, iPad, Mac and Watch</span><em>Shipped</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reflection -->
+  <section class="block">
+    <div class="wrap-narrow">
+      <p class="label">Reflection</p>
+      <h2>What I would do differently.</h2>
+      <div class="prose">
+        <p><b>Interview real users earlier.</b> The personas came from desk research. Next, I am testing them with pet owners, home owners and family organisers, and running usability tests on the voice flow with first-time users.</p>
+        <p><b>Treat platform setup as design.</b> A sync switch shipped before iCloud was set up with Apple, so turning it on did nothing. A feature now counts as done only when it works end to end on a real device.</p>
+        <p><b>Write the lessons down.</b> 26 written lessons turned every correction into a rule the next build follows. It is the most useful habit I took from this project.</p>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

@@ -1,0 +1,39 @@
+---
+import type { CaseStudy } from '../data/cases';
+interface Props { c: CaseStudy; eager?: boolean; size?: 'card' | 'hero' }
+const { c, eager = false, size = 'card' } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+const phones = c.phones ?? [];
+---
+{c.hero.fit === 'phones' && phones.length ? (
+  <div class:list={['phones', size]}>
+    {phones.map((src, i) => (
+      <div class="phone" style={`--i:${i}`}>
+        <img src={src} alt={i === 1 ? c.hero.alt : ''} loading={loading} decoding="async" width="507" height="1100" />
+      </div>
+    ))}
+  </div>
+) : (
+  <div class:list={['frame', c.hero.fit, size]}>
+    <img src={c.hero.src} alt={c.hero.alt} loading={loading} decoding="async" />
+  </div>
+)}
+
+<style>
+  .phones { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 1.6vw, 18px); padding: 6% 4%; height: 100%; }
+  .phone {
+    flex: 0 1 30%; max-width: 220px;
+    border-radius: clamp(18px, 2.6vw, 34px); overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.08);
+    background: #000;
+    transform: translateY(calc((var(--i) - 1) * -6%));
+  }
+  .phone:nth-child(2) { flex-basis: 34%; max-width: 250px; z-index: 1; }
+  .phones.hero .phone { max-width: 270px; }
+  .phones.hero .phone:nth-child(2) { max-width: 300px; }
+  .phone img { width: 100%; aspect-ratio: 507 / 1100; object-fit: cover; }
+  .frame { display: grid; place-items: center; height: 100%; padding: 5% 4%; }
+  .frame.wide img { border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.4); }
+  .frame.device { padding: 6% 5%; }
+  .frame.device img { background: #fff; border-radius: 18px; padding: 4% 3%; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.5); }
+</style>

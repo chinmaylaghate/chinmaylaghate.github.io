@@ -1,0 +1,27 @@
+---
+export type Decision = { t: string; options: string; choice: string; why: string; trade: string };
+interface Props { items: Decision[]; title: string; label?: string }
+const { items, title, label = 'Key decisions' } = Astro.props;
+---
+<section class="block">
+  <div class="wrap">
+    <p class="label">{label}</p>
+    <h2>{title}</h2>
+    <div class="decisions">
+      {items.map((d, i) => (
+        <article class="decision reveal">
+          <span class="n">{i + 1}</span>
+          <div>
+            <h3>{d.t}</h3>
+            <dl>
+              <dt>Options</dt><dd>{d.options}</dd>
+              <dt>Decision</dt><dd set:html={d.choice} />
+              <dt>Why</dt><dd>{d.why}</dd>
+              <dt>Trade-off</dt><dd>{d.trade}</dd>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

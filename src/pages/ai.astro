@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  { t: 'Frame the problem myself', d: 'I use AI for desk research and competitor profiling (17 competitors for Keepset), but the problem statement, the audience and the bet are mine, written down before anything is designed.' },
+  { t: 'Design the system before the screens', d: 'Tokens, components and usage notes come first. With that context, Figma Make generates on-brand layouts, so I spend time choosing and refining instead of drawing every frame.' },
+  { t: 'Plan in writing, approve before building', d: 'Every build phase starts as a short written plan I approve. A design map ties each prototype screen to its native version, so intent survives the rebuild.' },
+  { t: 'Direct an AI engineer', d: 'Claude Code writes the native code and explains each technical decision in plain words. I make every taste call, test on real devices, and give the final yes on each build.' },
+  { t: 'Verify like a reviewer would', d: 'Nothing counts as done without a build, automated tests and a light and dark check. Then TestFlight with real people, and App Review as the strictest tester of all.' },
+  { t: 'Turn every correction into a rule', d: 'After any mistake, a written lesson goes into the project file and is read at the start of every session. Keepset collected 26 of them.' },
+];
+
+const proof = [
+  { app: 'Keepset', href: '/work/keepset', time: '25 days', facts: 'iPhone, iPad, Mac and Watch from one codebase · 218 automated tests · 10 TestFlight builds' },
+  { app: 'Milexplor', href: '/work/milexplor', time: '~4 weeks', facts: 'iPhone, Apple Watch and CarPlay · 128 commits · fog-of-war maps and 40 badges' },
+  { app: 'ArtistFolio', href: '/work/artistfolio', time: '1 week', facts: '1.0 live, then two updates built and in TestFlight within the week after launch' },
+  { app: 'EventBuzz', href: '/work/eventbuzz', time: '12 weeks', facts: 'Client work: Figma Make from a 30+ component system, 3x more layout directions explored' },
+  { app: 'World Bank team', href: '/work/world-bank', time: '40% faster', facts: 'Introduced Claude and Figma Make to the design team: prototype delivery 40% faster, about 10 hours saved per sprint' },
+];
+
+const mine = ['What to build, and for whom', 'Taste and every visual call', 'Talking to users and reading the room', 'Trade-offs between scope, quality and time', 'The final yes on what ships'];
+const ai = ['Research summaries and competitor scans', 'Layout exploration from the design system', 'Native code, tests and build scripts', 'Drafts of release notes and review replies', 'Spotting what I missed in a plan'];
+---
+<Base title="How I work with AI · Chinmay Laghate" description="How Chinmay Laghate designs and ships products with AI: designer as director, with written plans, real-device testing and a lessons file.">
+  <section class="wrap hero">
+    <p class="eyebrow">How I work with AI</p>
+    <h1>Designer as <em class="serif">director.</em></h1>
+    <p class="lede">AI changed how fast I can go from an idea to a product in people’s hands. It did not change who is responsible for the decisions. In 2026 I shipped three native apps this way, and I bring the same process to team work.</p>
+  </section>
+
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">The split</p>
+      <h2>What stays with me, and what I hand off.</h2>
+    </div>
+    <div class="lists">
+      <div class="col">
+        <h3>I own</h3>
+        <ul>{mine.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="col">
+        <h3>AI helps with</h3>
+        <ul>{ai.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <p class="eyebrow">The process</p>
+      <h2>Six habits that keep the speed honest.</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="reveal"><span class="n">0{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="eyebrow">Evidence</p>
+    <h2>What it produced.</h2>
+    <ul class="proof">
+      {proof.map((p) => (
+        <li><a href={p.href}><strong>{p.app}</strong><span class="time">{p.time}</span><span class="facts">{p.facts}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section rules">
+    <p class="eyebrow">Guardrails</p>
+    <h2>Rules I follow, in the products and in the process.</h2>
+    <div class="grid">
+      <div><h3>Never guess for people</h3><p>AI suggests, people decide. Keepset never fills in a date from a voice note; a wrong reminder is worse than none.</p></div>
+      <div><h3>Private by default</h3><p>On-device models where possible, so smart features do not require sending someone’s life to a server.</p></div>
+      <div><h3>Done means done on a device</h3><p>A switch that does nothing is not a feature. Every feature is checked end to end on real hardware.</p></div>
+      <div><h3>Explain it in plain words</h3><p>Every technical decision comes with a reason I can repeat to a stakeholder. If I cannot explain it, it does not ship.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section tools">
+    <p class="eyebrow">Tools</p>
+    <p class="tool-list">Figma · Figma Make · Claude Code · Xcode and SwiftUI · Expo and React Native · TestFlight · App Store Connect · Maze · Miro · Astro (this site)</p>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(56px, 10vw, 128px) clamp(24px, 4vw, 48px); }
+  h1 { font-size: var(--step-5); margin-top: 16px; }
+  h1 .serif { color: var(--accent); }
+  .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 58ch; margin-top: 24px; line-height: 1.5; }
+  h2 { font-size: var(--step-3); margin: 12px 0 32px; max-width: 20ch; }
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .col:first-child { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .col h3 { font-size: var(--step-1); margin-bottom: 12px; }
+  .col ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: var(--step--1); }
+  .band { background: var(--surface); border-block: 1px solid var(--line); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .steps li { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+  .steps .n { font-family: var(--f-display); color: var(--accent); font-weight: 600; font-size: var(--step-2); }
+  .steps h3 { font-size: var(--step-1); margin-bottom: 6px; }
+  .steps p { color: var(--ink-2); font-size: var(--step--1); }
+  .proof { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .proof a { display: grid; grid-template-columns: 180px 120px 1fr 24px; gap: 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .proof strong { font-family: var(--f-display); font-size: var(--step-2); letter-spacing: -0.02em; }
+  .proof .time { font-weight: 600; color: var(--accent); }
+  .proof .facts { color: var(--ink-2); font-size: var(--step--1); }
+  .rules .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .rules h3 { font-size: var(--step-1); margin-bottom: 8px; }
+  .rules p { color: var(--ink-2); font-size: var(--step--1); }
+  .tool-list { font-family: var(--f-display); font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.4; margin-top: 12px; max-width: 40ch; }
+  @media (max-width: 900px) {
+    .split, .lists { grid-template-columns: 1fr; }
+    .steps, .rules .grid { grid-template-columns: 1fr; }
+    .proof a { grid-template-columns: 1fr; gap: 4px; }
+    .proof .arrow { display: none; }
+  }
+</style>
