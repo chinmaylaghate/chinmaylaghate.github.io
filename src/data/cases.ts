@@ -362,7 +362,7 @@ export const more = [
     client: 'Concepts',
     line: 'Ten cross-platform app concepts for Meta Orion, Apple glasses and the next wave of smart eyewear.',
     image: '/img/more/glasses.webp',
-    href: 'https://claude.ai/public/artifacts/ec895306-a3eb-4f12-ab2d-befc3c184ba4',
+    href: '/work/ai-glasses',
     tag: 'Spatial · AI · Vision',
   },
 ];

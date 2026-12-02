@@ -1,0 +1,66 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { concepts } from '../../../data/aiGlasses';
+import '../../../styles/glasses.css';
+
+const avg = Math.round(concepts.reduce((a, c) => a + c.feasibility, 0) / concepts.length);
+const market = concepts.reduce((a, c) => a + Number(c.marketSize.match(/\$(\d+)B/)?.[1] ?? 0), 0);
+const stats = [
+  { label: 'Concepts', value: String(concepts.length), sub: 'cross-platform' },
+  { label: 'Average feasibility', value: `${avg}%`, sub: 'weighted readiness' },
+  { label: 'Combined market', value: `$${market}B`, sub: 'by 2032' },
+  { label: 'Time to market', value: '18 to 48', sub: 'months' },
+];
+const vars = (c: { color: string; bgColor: string }) => `--cc:${c.color};--cb:${c.bgColor}`;
+---
+<Base title="AI Glasses: ten app concepts · Chinmay Laghate" description="Ten cross-platform app concepts for Meta Orion, Apple glasses and the next wave of smart eyewear, each with vision, feasibility, design process, business model and risks.">
+  <div class="gl">
+    <section class="wrap" style="padding-top:clamp(56px,9vw,112px)">
+      <p class="eyebrow-sm">Concepts · Vision 2026 to 2030</p>
+      <h1>Ten app concepts for the <em class="serif" style="color:var(--accent)">AI glasses era.</em></h1>
+      <p class="lede">Cross-platform concepts designed for Meta Orion, Apple glasses and the next wave of smart eyewear. Each one is a full case study: vision, feasibility, technology, design process, information architecture, business model, go-to-market, competition, financials and risks.</p>
+    </section>
+
+    <section class="wrap" style="margin-top:48px">
+      <div class="stats">
+        {stats.map((s) => <div class="card stat"><span class="eyebrow-sm">{s.label}</span><b>{s.value}</b><span>{s.sub}</span></div>)}
+      </div>
+    </section>
+
+    <section class="wrap" style="margin-top:32px">
+      <div class="card chart">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+          <div><p class="eyebrow-sm">Analysis</p><h2 style="font-size:var(--step-2);margin-top:6px">Feasibility across all concepts</h2></div>
+          <span style="font-size:0.8rem;color:var(--ink-3)">Based on current technology readiness</span>
+        </div>
+        <div class="bars" role="img" aria-label={`Feasibility by concept: ${concepts.map((c) => `${c.name} ${c.feasibility}%`).join(', ')}`}>
+          {concepts.map((c) => (
+            <a class="bar" href={`/work/ai-glasses/${c.id}`} style={`${vars(c)};--h:${c.feasibility}%`} title={`${c.name}: ${c.feasibility}%`}><em>{c.feasibility}%</em><i></i></a>
+          ))}
+        </div>
+        <div class="bar-labels" aria-hidden="true">{concepts.map((c) => <span>{c.num}</span>)}</div>
+      </div>
+    </section>
+
+    <section class="wrap" style="margin-top:64px">
+      <p class="eyebrow-sm">Browse</p>
+      <h2 style="font-size:var(--step-3);margin:8px 0 24px">All ten concepts</h2>
+      <div class="grid">
+        {concepts.map((c) => (
+          <a class="card concept" href={`/work/ai-glasses/${c.id}`} style={vars(c)}>
+            <div class="top"><span class="chip">{c.category}</span><span class="num">{c.num}</span></div>
+            <h3>{c.name}</h3>
+            <p>{c.tagline}</p>
+            <div class="facts">
+              <div><small>Feasibility</small><b>{c.feasibility}%</b></div>
+              <div><small>Market</small><b>{c.marketSize}</b></div>
+            </div>
+            <div class="meter" style={`--w:${c.feasibility}%`}><i></i></div>
+            <div class="foot"><span>{c.timeToMarket}</span><span>View concept →</span></div>
+          </a>
+        ))}
+      </div>
+      <p class="note" style="margin-top:32px">Speculative concept work. Market sizes, feasibility scores and financials are directional projections from comparable products, not measured data.</p>
+    </section>
+  </div>
+</Base>

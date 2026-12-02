@@ -1,0 +1,239 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { concepts, type GlassesConcept } from '../../../data/aiGlasses';
+import '../../../styles/glasses.css';
+
+export function getStaticPaths() {
+  return concepts.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props as { c: GlassesConcept };
+const i = concepts.findIndex((x) => x.id === c.id);
+const prev = concepts[(i - 1 + concepts.length) % concepts.length];
+const next = concepts[(i + 1) % concepts.length];
+const vars = `--cc:${c.color};--cb:${c.bgColor}`;
+
+const tabs = [
+  ['vision', 'Vision'], ['feasibility', 'Feasibility'], ['implementation', 'Implementation'], ['tech', 'Tech stack'],
+  ['design', 'Design process'], ['ia', 'Information architecture'], ['business', 'Business model'],
+  ['gtm', 'Go to market'], ['competitive', 'Competitive'], ['financial', 'Financials'], ['risks', 'Risks'],
+];
+const tech = [['hardware', 'Hardware', '◆'], ['software', 'Software', '◇'], ['ai', 'AI and ML', '◈'], ['data', 'Data and privacy', '◉']] as const;
+const m = c.financial.keyMetrics;
+
+// Five-year projection as an inline SVG line chart
+const P = c.financial.projections;
+const W = 720, H = 300, L = 44, R = 16, T = 16, B = 32;
+const max = Math.ceil(Math.max(...P.flatMap((p) => [p.revenue, p.users, p.expenses])) / 100) * 100 || 100;
+const x = (k: number) => L + (k * (W - L - R)) / (P.length - 1);
+const y = (v: number) => T + (H - T - B) * (1 - v / max);
+const line = (key: 'revenue' | 'users' | 'expenses') => P.map((p, k) => `${k ? 'L' : 'M'}${x(k).toFixed(1)},${y(p[key]).toFixed(1)}`).join(' ');
+const series = [
+  { key: 'revenue' as const, label: 'Revenue ($M)', color: c.color, w: 3, dash: '' },
+  { key: 'users' as const, label: 'Users (000s)', color: '#78716c', w: 2, dash: '5 5' },
+  { key: 'expenses' as const, label: 'Expenses ($M)', color: '#dc2626', w: 2, dash: '3 3' },
+];
+const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
+---
+<Base title={`${c.name}: ${c.tagline} · AI Glasses concepts · Chinmay Laghate`} description={c.vision}>
+  <div class="gl" style={vars}>
+    <section class="wrap d-hero" style="padding-top:clamp(40px,6vw,72px)">
+      <a class="back" href="/work/ai-glasses">← All ten concepts</a>
+      <div class="tag"><span class="chip">Concept {c.num} · {c.category}</span></div>
+      <h1>{c.name}</h1>
+      <p class="lede">{c.tagline}</p>
+      <div class="d-facts">
+        <div class="hl"><small>Feasibility</small><b>{c.feasibility}%</b></div>
+        <div><small>Time to market</small><b>{c.timeToMarket}</b></div>
+        <div><small>Market size</small><b>{c.marketSize}</b></div>
+        <div><small>Target users</small><b>{c.targetUsers}</b></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Concept sections" data-tabs>
+        {tabs.map(([id, label], k) => (
+          <button type="button" role="tab" id={`t-${id}`} aria-controls={`p-${id}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}>{label}</button>
+        ))}
+      </div>
+
+      <section class="panel" id="p-vision" role="tabpanel" aria-labelledby="t-vision">
+        <div class="two">
+          <div><p class="eb">The vision</p><h2>What we want to build</h2><p class="body">{c.vision}</p></div>
+          <div><p class="eb">The problem</p><h2>Why this matters now</h2><p class="body">{c.problem}</p></div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-feasibility" role="tabpanel" aria-labelledby="t-feasibility" hidden>
+        <p class="eb">Can we build this today</p><h2>Technology readiness check</h2>
+        <p class="body" style="font-size:var(--step-0);max-width:64ch;margin-bottom:28px">Before building, check what is ready today, what is developing and what is blocked. That is the honest path to delivery.</p>
+        <div class="list readiness">
+          {c.feasibilityCheck.map((f) => (
+            <div class="card row"><b>{f.aspect}</b><span class={`status s-${f.status}`}>{f.status}</span><span style="color:var(--ink-2)">{f.note}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="p-implementation" role="tabpanel" aria-labelledby="t-implementation" hidden>
+        <p class="eb">Build plan</p><h2>Implementation roadmap</h2>
+        <div class="phases">
+          {c.implementation.map((ph, k) => (
+            <div class="phase">
+              <span class="dot">{k + 1}</span>
+              <div class="card">
+                <div class="head"><h3>{ph.phase}</h3><span class="when">{ph.timeline}</span></div>
+                <ul class="ticks">{ph.milestones.map((ms) => <li>{ms}</li>)}</ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="p-tech" role="tabpanel" aria-labelledby="t-tech" hidden>
+        <p class="eb">Tech stack</p><h2>What powers this concept</h2>
+        <div class="quad">
+          {tech.map(([key, label, icon]) => (
+            <div class="card">
+              <h4><span style="color:var(--cc);margin-right:8px">{icon}</span>{label}</h4>
+              <ul class="plain">{c.techStack[key].map((t) => <li>{t}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="p-design" role="tabpanel" aria-labelledby="t-design" hidden>
+        <p class="eb">Design process</p><h2>How I would approach the UX</h2>
+        <div class="steps">
+          {c.designProcess.map((s, k) => (
+            <div class="card"><span>STEP {k + 1}</span><h3>{s.stage}</h3><ul class="dots">{s.activities.map((a) => <li>{a}</li>)}</ul></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="p-ia" role="tabpanel" aria-labelledby="t-ia" hidden>
+        <div class="two">
+          <div>
+            <p class="eb">Information architecture</p><h2>Top-level structure</h2>
+            <div class="card" style="padding:6px 0">
+              {c.ia.topLevel.map((t, k) => (
+                <div class="row" style={k < c.ia.topLevel.length - 1 ? 'border-bottom:1px solid var(--line)' : ''}><span class="idx">{String(k + 1).padStart(2, '0')}</span><b style="font-weight:500;align-self:center">{t}</b></div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p class="eb">Key interactions</p><h2>How people would use it</h2>
+            <div class="list">{c.ia.keyInteractions.map((t) => <div class="card row tint"><span class="arrow">→</span><span>{t}</span></div>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-business" role="tabpanel" aria-labelledby="t-business" hidden>
+        <p class="eb">Business model</p><h2>How it makes money</h2>
+        <div class="two">
+          <div>
+            <h4>Revenue streams</h4>
+            <div class="list">{c.businessModel.revenue.map((r, k) => <div class="card row"><span class="idx">{k + 1}</span><span>{r}</span></div>)}</div>
+          </div>
+          <div class="list" style="gap:16px;align-content:start">
+            <div class="callout"><small>Pricing model</small><p>{c.businessModel.pricing}</p></div>
+            <div class="card" style="padding:24px"><h4 style="color:var(--ink-3)">Unit economics</h4><p class="body" style="font-size:var(--step-0)">{c.businessModel.unitEconomics}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-gtm" role="tabpanel" aria-labelledby="t-gtm" hidden>
+        <p class="eb">Go to market</p><h2>Launch strategy</h2>
+        <div class="two-a">
+          <div>
+            <h4>Launch phases</h4>
+            <div class="list" style="gap:14px">{c.gtm.phases.map((p, k) => <div class="year"><b>Y{k + 1}</b><div class="card">{p.replace(/^Year \d+: /, '')}</div></div>)}</div>
+          </div>
+          <div>
+            <h4>Channels</h4>
+            <div class="list">{c.gtm.channels.map((ch) => <div class="card row tint" style="font-weight:500">{ch}</div>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="p-competitive" role="tabpanel" aria-labelledby="t-competitive" hidden>
+        <p class="eb">Competitive landscape</p><h2>Who else is in this space</h2>
+        <div class="comp">
+          {c.competitive.map((k) => (
+            <div class="card"><h3>{k.name}</h3><small class="pos">STRENGTH</small><p>{k.strength}</p><small class="neg">WEAKNESS</small><p>{k.weakness}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel" id="p-financial" role="tabpanel" aria-labelledby="t-financial" hidden>
+        <p class="eb">Financial plan</p><h2>Five-year projection</h2>
+        <div class="kpis">
+          {[['CAC', m.cac], ['LTV', m.ltv], ['ARPU', m.arpu], ['Monthly burn', m.burn]].map(([l, v]) => <div class="card"><small>{l}</small><b>{v}</b></div>)}
+        </div>
+        <div class="card linechart">
+          <h4>Revenue and users projection</h4>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Projection by year: ${P.map((p) => `${p.year} revenue $${p.revenue}M, ${p.users} thousand users, expenses $${p.expenses}M`).join('; ')}`}>
+            {ticks.map((t) => (
+              <g>
+                <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="currentColor" stroke-opacity="0.08" stroke-dasharray={t ? '3 3' : ''} />
+                <text x={L - 8} y={y(t) + 4} text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.5">{t}</text>
+              </g>
+            ))}
+            {P.map((p, k) => <text x={x(k)} y={H - 8} text-anchor="middle" font-size="12" fill="currentColor" fill-opacity="0.55">{p.year}</text>)}
+            {series.map((s) => (
+              <g>
+                <path d={line(s.key)} fill="none" stroke={s.color} stroke-width={s.w} stroke-dasharray={s.dash} stroke-linejoin="round" stroke-linecap="round" />
+                {P.map((p, k) => <circle cx={x(k)} cy={y(p[s.key])} r={s.w + 1.5} fill={s.color}><title>{`${p.year} ${s.label}: ${p[s.key]}`}</title></circle>)}
+              </g>
+            ))}
+          </svg>
+          <div class="legend">{series.map((s) => <span style={`--k:${s.color}`}>{s.label}</span>)}</div>
+        </div>
+        <p class="note">These are directional projections based on comparable consumer hardware and software businesses. Real numbers would depend on hardware adoption, market conditions and execution.</p>
+      </section>
+
+      <section class="panel" id="p-risks" role="tabpanel" aria-labelledby="t-risks" hidden>
+        <p class="eb">Risks and mitigation</p><h2>What could go wrong, and the response</h2>
+        <div class="list" style="gap:14px">
+          {c.risks.map((r) => (
+            <div class="card risk">
+              <div class="head"><h3>{r.risk}</h3><span class={`sev sev-${r.severity}`}>{r.severity} risk</span></div>
+              <div class="mit"><small>Mitigation</small><p>{r.mitigation}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="More concepts">
+        <a class="card" href={`/work/ai-glasses/${prev.id}`}><small>← PREVIOUS · {prev.num}</small><b>{prev.name}</b><span>{prev.tagline}</span></a>
+        <a class="card" href={`/work/ai-glasses/${next.id}`}><small>NEXT · {next.num} →</small><b>{next.name}</b><span>{next.tagline}</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Tabs: click, arrow keys, and #hash deep links (e.g. /work/ai-glasses/empathy-lens#risks).
+  const list = document.querySelector<HTMLElement>('[data-tabs]');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const show = (t: HTMLButtonElement, focus = false, push = true) => {
+      tabs.forEach((b) => {
+        const on = b === t;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) t.focus();
+      t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (push) history.replaceState(null, '', '#' + t.id.slice(2));
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(tabs[(k + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    const fromHash = tabs.find((t) => t.id === 't-' + location.hash.slice(1));
+    if (fromHash) show(fromHash, false, false);
+  }
+</script>
