@@ -28,9 +28,17 @@ const roles = [
     <a class="btn" href="/resume.pdf">Download resume (PDF)</a>
   </section>
 
-  <section class="wrap section craft">
-    <h2 class="h2">Away from the pixels</h2>
-    <p class="muted">I unwind with acrylic paint, calligraphy, leather goods and woodwork. These moments remind me that design can be felt as much as it is seen.</p>
+  <section class="offline" aria-labelledby="offline-h">
+    <div class="wrap offline-grid">
+      <h2 id="offline-h">When I’m not designing <em class="serif">digital experiences</em></h2>
+      <div>
+        <p>Away from the pixels, I unwind by getting my hands messy with <b>acrylic paints</b>, shaping letters through <b>calligraphy</b>, or crafting <b>leather goods and wooden pieces</b>. These moments remind me that design can be felt as much as it’s seen.</p>
+        <div class="offline-links">
+          <a class="btn" href="https://www.chinmaylaghate.com/paintings" target="_blank" rel="noopener">Calligraphic paintings <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://www.chinmaylaghate.com/leather-goods" target="_blank" rel="noopener">Leather goods <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 </Base>
 
@@ -44,6 +52,14 @@ const roles = [
   .roles li { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .note { margin: 20px 0 24px; font-size: var(--step--1); color: var(--ink-3); }
   .d { color: var(--ink-3); font-size: var(--step--1); }
-  .craft p { max-width: 60ch; font-size: var(--step-1); }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .roles li { grid-template-columns: 1fr; gap: 2px; } }
+  .offline { background: #1d1f22; color: #f6f5f1; padding-block: clamp(64px, 9vw, 112px); margin-top: clamp(48px, 7vw, 96px); }
+  .offline-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .offline h2 { font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.03em; max-width: 14ch; }
+  .offline h2 .serif { color: #9fb4ff; }
+  .offline p { font-size: var(--step-1); line-height: 1.6; color: #c9c9c4; max-width: 52ch; }
+  .offline b { color: #fff; font-weight: 600; }
+  .offline-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .offline .btn { color: #fff; border-color: rgba(255,255,255,0.35); background: transparent; }
+  .offline .btn:hover { background: #fff; color: #1d1f22; }
+  @media (max-width: 760px) { .about, .offline-grid { grid-template-columns: 1fr; } .roles li { grid-template-columns: 1fr; gap: 2px; } }
 </style>
