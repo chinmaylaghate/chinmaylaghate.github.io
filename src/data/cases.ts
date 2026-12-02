@@ -39,6 +39,8 @@ export type CaseStudy = {
   links: { label: string; href: string }[];
   hero: { src: string; alt: string; fit: 'device' | 'wide' | 'phones' };
   phones?: string[];
+  /** Phone images already include a device frame (transparent PNG/WebP). */
+  framed?: boolean;
   icon?: string;
   note?: string;
   /** false = lives in More work, not the main five */
@@ -74,8 +76,9 @@ export const cases: CaseStudy[] = [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/keepset-things-you-own/id6827255194' },
       { label: 'keepsetapp.com', href: 'https://keepsetapp.com' },
     ],
-    hero: { src: '/img/keepset/mac.webp', alt: 'Keepset on Mac showing a keeper timeline with details panel', fit: 'wide' },
-    phones: ['/img/keepset/home.webp', '/img/keepset/timeline.webp', '/img/keepset/voice.webp'],
+    hero: { src: '/img/keepset/macbook.webp', alt: 'Keepset on Mac showing a keeper timeline with details panel', fit: 'wide' },
+    framed: true,
+    phones: ['/img/keepset/home-f.webp', '/img/keepset/timeline-f.webp', '/img/keepset/voice-f.webp'],
     icon: '/img/keepset/icon.webp',
     theme: {
       bg: '#eaf4f0',
@@ -154,6 +157,7 @@ export const cases: CaseStudy[] = [
       { label: 'milexplor.com', href: 'https://milexplor.com' },
     ],
     hero: { src: '/img/milexplor/p-map.webp', alt: 'Milexplor map with explored roads highlighted', fit: 'phones' },
+    framed: true,
     phones: ['/img/milexplor/p-home.webp', '/img/milexplor/p-map.webp', '/img/milexplor/p-parkday.webp'],
     icon: '/img/milexplor/icon.webp',
     theme: {
@@ -195,7 +199,8 @@ export const cases: CaseStudy[] = [
       { label: 'artistfolioapp.com', href: 'https://artistfolioapp.com' },
     ],
     hero: { src: '/img/artistfolio/screen-01_home.webp', alt: 'ArtistFolio home with featured collections', fit: 'phones' },
-    phones: ['/img/artistfolio/screen-01_home.webp', '/img/artistfolio/screen-03_detail.webp', '/img/artistfolio/screen-04_studio.webp'],
+    framed: true,
+    phones: ['/img/artistfolio/screen-01_home-f.webp', '/img/artistfolio/screen-03_detail-f.webp', '/img/artistfolio/screen-04_studio-f.webp'],
     icon: '/img/artistfolio/icon.webp',
     theme: {
       bg: '#f3efe7',
@@ -268,7 +273,11 @@ export const cases: CaseStudy[] = [
       { value: '3x', label: 'poll completion rate', tier: 'Measured' },
       { value: '40%', label: 'fewer support tickets', tier: 'Measured' },
     ],
-    links: [],
+    links: [
+      { label: 'Website prototype', href: 'https://citron-dance-68340769.figma.site/' },
+      { label: 'Admin dashboard', href: 'https://jog-human-93936477.figma.site/' },
+      { label: 'Attendee view', href: 'https://lyric-node-01601254.figma.site/' },
+    ],
     hero: { src: '/img/eventbuzz/hero.webp', alt: 'EventBuzz website and organiser dashboard', fit: 'device' },
     note: 'Measured over 60 days after launch against the previous 60 days, from client analytics.',
     theme: {

@@ -57,7 +57,6 @@ const principles = [
   <section id="work" class="section wrap" aria-labelledby="work-h">
     <div class="section-head">
       <h2 id="work-h">Selected work</h2>
-      <p class="muted head-note">Five case studies. Each opens with a 30-second summary.</p>
     </div>
     <div class="cards">
       {byOrder.map((c, i) => <CaseCard c={c} index={i} />)}
@@ -132,7 +131,6 @@ const principles = [
   .app-text span { font-size: var(--step--1); color: var(--ink-3); }
   .apps .arrow { color: var(--a); }
 
-  .head-note { max-width: 32ch; text-align: right; }
   .cards { display: grid; gap: clamp(20px, 3vw, 32px); }
 
   .more-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -158,7 +156,6 @@ const principles = [
     .more-grid { grid-template-columns: 1fr 1fr; }
     .how-grid { grid-template-columns: 1fr; }
     .section-head { flex-direction: column; align-items: start; }
-    .head-note { text-align: left; }
   }
   @media (max-width: 560px) { .more-grid { grid-template-columns: 1fr; } }
 </style>

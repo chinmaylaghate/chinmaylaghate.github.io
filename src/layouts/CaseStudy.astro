@@ -170,6 +170,20 @@ const style = themeVars(c.theme);
   .case .wide-shot { margin-top: 40px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.45); }
   .case figure.shot { margin: 40px 0 0; }
   .case figure.shot img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 60px -40px rgba(0,0,0,0.35); }
+  .case figure.shot.badge-art { max-width: 440px; margin: 0 auto; }
+  .case figure.shot.badge-art img { border: 0; background: #0a1a33; }
+  .case .widget-list { margin: 24px 0 0; padding-left: 18px; display: grid; gap: 12px; color: var(--ink-2); font-size: var(--step--1); line-height: 1.55; }
+  .case .widget-list b { color: var(--ink); }
+  .case .screens.widget-shots { margin-top: 0; grid-auto-columns: minmax(160px, 1fr); }
+  .case .split.watch-split { align-items: start; gap: clamp(28px, 4vw, 56px); }
+  .case .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .case .watch-grid figure { margin: 0; text-align: center; }
+  .case .watch-grid img { width: 100%; height: auto; }
+  .case .watch-grid figcaption { font-size: var(--step--1); font-weight: 500; margin-top: 2px; }
+  .case .band .widget-list { color: color-mix(in srgb, var(--c-panel-ink) 72%, transparent); }
+  .case .band .widget-list b { color: var(--c-panel-ink); }
+  /* Transparent device art: no white card behind it, shadow follows the devices */
+  .case figure.shot.cutout img { background: none; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.18)); }
   .case figure.shot figcaption { margin-top: 12px; font-size: var(--step--1); color: var(--ink-3); max-width: 70ch; }
   .case .band figure.shot figcaption { color: color-mix(in srgb, var(--c-panel-ink) 60%, transparent); }
   .case .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -177,6 +191,9 @@ const style = themeVars(c.theme);
   .case blockquote.quote cite { display: block; margin-top: 12px; font-family: var(--f-text); font-style: normal; font-size: var(--step--1); color: var(--ink-3); }
   .case .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
   .case .phone-shot { max-width: 300px; margin-inline: auto; border-radius: 34px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.5); background: #000; }
+  /* The strip scrolls sideways, which clips anything outside its box: give the drop shadows room */
+  .case .screens.framed { margin: 12px -24px 0; padding: 24px; scroll-padding-inline: 24px; }
+  .case .screens.framed img, .case .phone-shot.framed { background: none; box-shadow: none; border-radius: 0; overflow: visible; filter: drop-shadow(0 20px 24px rgba(0,0,0,0.3)); }
   .case .compare th:not(:first-child), .case .compare td:not(:first-child) { width: 38%; }
   .case .compare td.cut { color: var(--ink-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-3) 60%, transparent); }
   @media (max-width: 900px) { .case .shots, .case .split { grid-template-columns: 1fr; } }

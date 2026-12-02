@@ -6,7 +6,7 @@ const loading = eager ? 'eager' : 'lazy';
 const phones = c.phones ?? [];
 ---
 {c.hero.fit === 'phones' && phones.length ? (
-  <div class:list={['phones', size]}>
+  <div class:list={['phones', size, { framed: c.framed }]}>
     {phones.map((src, i) => (
       <div class="phone" style={`--i:${i}`}>
         <img src={src} alt={i === 1 ? c.hero.alt : ''} loading={loading} decoding="async" width="507" height="1100" />
@@ -14,7 +14,7 @@ const phones = c.phones ?? [];
     ))}
   </div>
 ) : (
-  <div class:list={['frame', c.hero.fit, size]}>
+  <div class:list={['frame', c.hero.fit, size, { framed: c.framed }]}>
     <img src={c.hero.src} alt={c.hero.alt} loading={loading} decoding="async" />
   </div>
 )}
@@ -32,8 +32,12 @@ const phones = c.phones ?? [];
   .phones.hero .phone { max-width: 270px; }
   .phones.hero .phone:nth-child(2) { max-width: 300px; }
   .phone img { width: 100%; aspect-ratio: 507 / 1100; object-fit: cover; }
+  /* Images that already include the device frame: no black backing or clipping */
+  .phones.framed .phone { background: none; box-shadow: none; border-radius: 0; overflow: visible; filter: drop-shadow(0 24px 30px rgba(0,0,0,0.35)); }
+  .phones.framed .phone img { aspect-ratio: 640 / 1308; object-fit: contain; }
   .frame { display: grid; place-items: center; height: 100%; padding: 5% 4%; }
   .frame.wide img { border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.4); }
+  .frame.wide.framed img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.3)); }
   .frame.device { padding: 6% 5%; }
   .frame.device img { background: #fff; border-radius: 18px; padding: 4% 3%; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.5); }
 </style>

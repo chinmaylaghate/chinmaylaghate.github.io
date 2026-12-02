@@ -44,12 +44,13 @@ const c = cases.find((x) => x.slug === 'eventbuzz')!;
   <section class="block band">
     <div class="wrap">
       <p class="label">Key changes</p>
-      <h2>What changed on each surface.</h2>
-      <div class="three">
-        <div class="tile"><h3>Website</h3><p>A clear value headline and product preview above the fold, with separate entry points for organisers and for attendees joining with a code.</p></div>
-        <div class="tile"><h3>Organiser dashboard</h3><p>A persistent status bar with one-click go-live, a poll builder with live preview, embedded real-time analytics and guided setup.</p></div>
-        <div class="tile"><h3>Attendee view</h3><p>Mobile-first, large tap targets, animated vote confirmation with live results, and Q&amp;A queue position and upvotes.</p></div>
+      <h2>What changed on each surface. Try all three.</h2>
+      <div class="three protos">
+        <a class="tile proto" href="https://citron-dance-68340769.figma.site/" target="_blank" rel="noopener"><span class="kind">Pre-login</span><h3>Website</h3><p>A clear value headline and product preview above the fold, with separate entry points for organisers and for attendees joining with a code.</p><span class="open">Open prototype <span aria-hidden="true">↗</span></span></a>
+        <a class="tile proto" href="https://jog-human-93936477.figma.site/" target="_blank" rel="noopener"><span class="kind">Post-login · Organiser</span><h3>Admin dashboard</h3><p>A persistent status bar with one-click go-live, a poll builder with live preview, embedded real-time analytics and guided setup.</p><span class="open">Open prototype <span aria-hidden="true">↗</span></span></a>
+        <a class="tile proto" href="https://lyric-node-01601254.figma.site/" target="_blank" rel="noopener"><span class="kind">Post-login · Attendee</span><h3>Attendee view</h3><p>Mobile-first, large tap targets, animated vote confirmation with live results, and Q&amp;A queue position and upvotes.</p><span class="open">Open prototype <span aria-hidden="true">↗</span></span></a>
       </div>
+      <p class="proto-note">Interactive Figma Make prototypes with sample data. They open in a new tab.</p>
     </div>
   </section>
 
@@ -68,3 +69,13 @@ const c = cases.find((x) => x.slug === 'eventbuzz')!;
     </div>
   </section>
 </CaseStudy>
+
+<style>
+  .proto { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; transition: transform 0.3s var(--ease), border-color 0.3s; }
+  .proto:hover { transform: translateY(-3px); border-color: var(--c-accent-ink); }
+  .proto h3 { margin: 0; }
+  .proto p { flex: 1; }
+  .kind { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent-ink); }
+  .open { margin-top: 8px; font-weight: 600; font-size: var(--step--1); color: var(--c-accent-ink); }
+  .proto-note { margin-top: 16px; font-size: var(--step--1); opacity: 0.7; }
+</style>

@@ -1,7 +1,6 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Decisions from '../../components/Decisions.astro';
-import FogDemo from '../../components/FogDemo.astro';
 import { cases } from '../../data/cases';
 const c = cases.find((x) => x.slug === 'milexplor')!;
 
@@ -52,21 +51,12 @@ const decisions = [
     <div class="wrap">
       <p class="label">The loop</p>
       <h2>Record, reveal, share. No setup.</h2>
-      <div class="screens">
+      <div class="screens framed">
         <figure><img src="/img/milexplor/p-live.webp" alt="Live trip recording screen" loading="lazy" width="640" height="1308" /><figcaption><b>1 · Record</b>Pick Drive, Walk or Cycle, then put the phone away.</figcaption></figure>
         <figure><img src="/img/milexplor/p-parkday.webp" alt="Trip summary with new miles" loading="lazy" width="640" height="1308" /><figcaption><b>2 · The reward</b>New miles, route, stats and badges in one story.</figcaption></figure>
         <figure><img src="/img/milexplor/p-map.webp" alt="Explored map with fog cleared along routes" loading="lazy" width="640" height="1308" /><figcaption><b>3 · The map grows</b>The fog clears along every new road.</figcaption></figure>
         <figure><img src="/img/milexplor/p-share.webp" alt="Share card options" loading="lazy" width="640" height="1308" /><figcaption><b>4 · Share</b>Cards for Messages and Instagram.</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <p class="label">Try it</p>
-      <h2>Clear the fog yourself.</h2>
-      <div class="prose" style="max-width:62ch"><p>A simplified version of the explored map. Drag a route across the city, or play a sample trip, and watch the new miles add up. Only roads you have never travelled count.</p></div>
-      <FogDemo />
     </div>
   </section>
 
@@ -79,22 +69,68 @@ const decisions = [
         <h2>The trip summary is the wow moment, so it got the most design time.</h2>
         <div class="prose">
           <p>The summary leads with new miles, then the route, then stats. Badges spin in 3D when you unlock one, inspired by Apple Fitness awards, and fall back to a simple fade when Reduce Motion is on.</p>
+          <p>Version 2.2 redrew the badges as 3D medals. Colour shows the mode at a glance, green for walking, blue for driving and silver for any mode, and the same medal appears on Apple Watch the moment you earn it.</p>
           <p>Eight map looks, two free and six Pro, let people make their explored world their own.</p>
         </div>
       </div>
-      <div class="phone-shot"><img src="/img/milexplor/p-badges.webp" alt="Badges screen" loading="lazy" width="640" height="1308" /></div>
+      <figure class="shot badge-art"><img src="/img/milexplor/badges-3d.webp" alt="Six 3D badges: First Steps, Fresh Roads, 100 Club, On a Roll, Marathoner and First Light" loading="lazy" width="720" height="880" /><figcaption>The 3D badges from the 2.2 release.</figcaption></figure>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <p class="label">Beyond the phone</p>
-      <h2>Apple Watch and CarPlay, designed for a glance.</h2>
-      <div class="two">
-        <div class="tile"><h3>Apple Watch</h3><p>Start a walk or ride with the phone at home, feel a tap on your wrist on a road you have never travelled, and save workouts to Apple Health.</p></div>
-        <div class="tile"><h3>CarPlay</h3><p>A Drive screen made for a glance: start, live miles and end. Everything else waits until you have parked.</p></div>
+  <!-- Beyond the app: widgets, Apple Watch, CarPlay. One dark stage per surface, short copy, real devices. -->
+  <section class="stage st-widgets">
+    <div class="wrap st-grid">
+      <div class="st-devices phones2">
+        <img class="dev back" src="/img/milexplor/widgets-home.webp" alt="Home Screen with Start a trip widgets in medium and small sizes and the Roads travelled widget" loading="lazy" width="640" height="1308" />
+        <img class="dev front" src="/img/milexplor/lock-live.webp" alt="Lock Screen Live Activity for a drive: 12.6 miles, 36 minutes, 21 mph average, with a Pause button" loading="lazy" width="640" height="1308" />
       </div>
-      <img class="wide-shot" src="/img/milexplor/carplay.webp" alt="Milexplor on CarPlay" loading="lazy" />
+      <div class="st-copy">
+        <p class="st-label">Widgets and Lock Screen</p>
+        <h2>One tap from the Home Screen to a recording trip.</h2>
+        <p class="st-lede">Widgets are shortcuts and glances, not mini versions of the app.</p>
+        <div class="chips">
+          <div class="chip"><span class="tag">Free</span><b>Start a trip</b><span>Medium shows all three modes. Small follows your newest trip.</span></div>
+          <div class="chip"><span class="tag">Free</span><b>Roads travelled</b><span>The Home tab odometer, always in view.</span></div>
+          <div class="chip"><span class="tag pro">Pro</span><b>Recent trip</b><span>Free users see a locked card that opens the paywall.</span></div>
+          <div class="chip"><span class="tag">Live</span><b>Live Activity</b><span>Distance, time and Pause on the Lock Screen and Dynamic Island.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage st-watch">
+    <div class="wrap">
+      <div class="st-head">
+        <p class="st-label">Apple Watch · 2.2</p>
+        <h2>A trip recorder that works with the phone at home.</h2>
+        <p class="st-lede">Walks and rides use the watch’s own GPS, then light up the map on the iPhone.</p>
+      </div>
+      <div class="watch-row">
+        <figure class="w side"><img src="/img/milexplor/w-drive.webp" alt="Apple Watch during a drive: 12.40 miles, 22:49, 34 mph" loading="lazy" width="520" height="741" /><figcaption>Live drive from the iPhone</figcaption></figure>
+        <figure class="w hero"><img src="/img/milexplor/w-newroad.webp" alt="Apple Watch recording a walk: New road!, 1.84 miles, 32:10, heart rate 112" loading="lazy" width="520" height="741" /><figcaption>A tap on a road you have never travelled</figcaption></figure>
+        <figure class="w side"><img src="/img/milexplor/w-badge.webp" alt="Apple Watch full-screen badge: First Steps, earned today" loading="lazy" width="520" height="741" /><figcaption>Badges spin in on the wrist</figcaption></figure>
+      </div>
+      <ul class="facts">
+        <li><b>Calm by design</b><span>Dark cards, white numbers, colour only on small icons.</span></li>
+        <li><b>Hold to End</b><span>A 1.5 second ring, so a sleeve never ends a trip.</span></li>
+        <li><b>Never stale</b><span>Out of iPhone range, cards say when their numbers are from.</span></li>
+        <li><b>Apple Health</b><span>Workouts with route, distance and energy. Optional.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stage st-car">
+    <div class="wrap">
+      <div class="st-head">
+        <p class="st-label">CarPlay · 2.2</p>
+        <h2>Three numbers, two buttons, eyes on the road.</h2>
+      </div>
+      <div class="car-flow">
+        <figure><div class="car-frame"><img src="/img/milexplor/carplay.webp" alt="CarPlay Ready to drive: today 27.1 miles, this week 168.8 miles, new roads this month 248.0 miles, Start Drive" loading="lazy" width="1200" height="720" /></div><figcaption><b>1 · Ready</b>Today, this week and new roads, then one big Start.</figcaption></figure>
+        <figure><div class="car-frame"><img src="/img/milexplor/carplay-recording.webp" alt="CarPlay Recording drive: 12.40 miles, 22:49, 3.2 miles of new roads, Pause and End Drive" loading="lazy" width="1200" height="720" /></div><figcaption><b>2 · Recording</b>Only distance, time and new roads. Pause for a coffee stop.</figcaption></figure>
+        <figure><div class="car-frame"><img src="/img/milexplor/carplay-end.webp" alt="CarPlay asking End drive? with End Drive and Keep Recording" loading="lazy" width="1200" height="720" /></div><figcaption><b>3 · End</b>Asks once, so a stray tap never loses a drive.</figcaption></figure>
+      </div>
+      <p class="st-note">The Start a trip widget is marked not for CarPlay: Apple’s rules keep app-launching shortcuts off the car screen.</p>
     </div>
   </section>
 
@@ -136,3 +172,60 @@ const decisions = [
     </div>
   </section>
 </CaseStudy>
+
+<style>
+  .stage { --st-bg: #071631; --st-ink: #fff; --st-ink2: #a9bddc; padding-block: clamp(64px, 9vw, 120px); background: radial-gradient(70% 80% at 85% 0%, #0d3a8a 0%, transparent 60%), radial-gradient(60% 70% at 0% 100%, #0a2a66 0%, transparent 60%), var(--st-bg); color: var(--st-ink); overflow: hidden; }
+  .st-watch { background: radial-gradient(50% 60% at 50% 45%, #123a7a 0%, transparent 70%), #050f22; }
+  .st-car { background: linear-gradient(180deg, #050f22 0%, #0b1730 100%); }
+  .st-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7cc4ff; }
+  .stage h2 { font-family: var(--c-display); font-size: var(--step-3); line-height: 1.08; margin: 12px 0 0; max-width: 20ch; color: #fff; }
+  .st-lede { color: var(--st-ink2); font-size: var(--step-1); line-height: 1.45; margin-top: 16px; max-width: 44ch; }
+  .st-head { text-align: center; display: grid; justify-items: center; }
+  .st-head h2 { max-width: 24ch; }
+
+  /* Widgets */
+  .st-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .phones2 { position: relative; height: clamp(440px, 50vw, 600px); }
+  .phones2 .dev { position: absolute; width: auto; height: 90%; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55)); }
+  .phones2 .back { left: 2%; top: 0; }
+  .phones2 .front { right: 2%; bottom: 0; z-index: 1; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .chip { display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(8px); }
+  .chip b { font-size: var(--step-0); }
+  .chip > span:last-child { font-size: 0.86rem; line-height: 1.45; color: var(--st-ink2); }
+  .tag { justify-self: start; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(124,196,255,0.16); color: #7cc4ff; }
+  .tag.pro { background: rgba(255,200,87,0.16); color: #ffc857; }
+
+  /* Watch */
+  .watch-row { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: end; gap: clamp(8px, 2vw, 32px); max-width: 980px; margin: clamp(32px, 5vw, 56px) auto 0; }
+  .watch-row figure { margin: 0; text-align: center; }
+  .watch-row img { width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgba(0,0,0,0.6)); }
+  .watch-row .side { opacity: 0.92; transform: translateY(-6%); }
+  .watch-row figcaption { margin-top: 10px; font-size: 0.86rem; color: var(--st-ink2); }
+  .watch-row .hero figcaption { color: #fff; font-weight: 600; }
+  .facts { list-style: none; padding: 0; margin: clamp(40px, 6vw, 72px) auto 0; max-width: 1080px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; }
+  .facts li { display: grid; gap: 6px; padding: 22px; background: #071631; }
+  .facts b { font-size: var(--step-0); }
+  .facts span { font-size: 0.86rem; line-height: 1.45; color: var(--st-ink2); }
+
+  /* CarPlay */
+  .car-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 5vw, 56px); }
+  .car-flow figure { margin: 0; }
+  .car-frame { padding: 10px; border-radius: 24px; background: linear-gradient(160deg, #3a3d42, #101114 45%, #26282c); box-shadow: inset 0 0 0 1.5px #55585e, 0 30px 60px -24px rgba(0,0,0,0.8); }
+  .car-frame img { display: block; width: 100%; height: auto; border-radius: 15px; }
+  .car-flow figcaption { margin-top: 16px; font-size: 0.9rem; line-height: 1.45; color: var(--st-ink2); }
+  .car-flow figcaption b { display: block; color: #fff; font-size: var(--step-0); margin-bottom: 4px; }
+  .st-note { text-align: center; margin: 40px auto 0; max-width: 60ch; font-size: 0.86rem; color: var(--st-ink2); }
+
+  @media (max-width: 900px) {
+    .st-grid { grid-template-columns: 1fr; }
+    .phones2 { height: 460px; max-width: 420px; width: 100%; margin-inline: auto; }
+    .chips, .facts { grid-template-columns: 1fr 1fr; }
+    .car-flow { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  }
+  @media (max-width: 560px) {
+    .chips, .facts { grid-template-columns: 1fr; }
+    .watch-row { grid-template-columns: 1fr 1.3fr 1fr; }
+    .watch-row figcaption { font-size: 0.74rem; }
+  }
+</style>
