@@ -31,14 +31,15 @@ const decisions = [
     options: 'Ship the React code the prototype produced, or treat it as the source of truth for intent and rebuild in SwiftUI.',
     choice: 'A design map tied every prototype screen to its SwiftUI version. Native patterns won where they differed: Add moved into a glass circle beside the tab bar.',
     why: 'Native feel, Liquid Glass, widgets, Siri and one codebase for iPhone, iPad, Mac and Watch.',
-    trade: 'Rebuild time, offset by phased plans: all 14 build phases landed in 2 days.',
+    trade: 'Rebuild time, kept in check by 14 written phase plans, each approved before any code.',
   },
 ];
 
 const timeline = [
-  { d: '24 Oct', t: 'Plan and design map', s: 'Research done, 14 build phases written, every prototype screen mapped to native.' },
-  { d: '25 Oct', t: 'All 14 phases built', s: 'Design system, data, screens, voice, onboarding, notifications, Pro, widgets, accessibility.' },
-  { d: '26 Oct', t: 'First TestFlight build', s: 'iCloud sync with CloudKit added the next day.' },
+  { d: 'Aug', t: 'Research and the gap', s: '17 competitors profiled, personas drafted, and three how-might-we questions to judge every call.' },
+  { d: 'Sep', t: 'Prototype in Figma Make', s: 'Design system and every key flow. The first owner round removed reminders the AI set on its own.' },
+  { d: 'Early Oct', t: 'Plan and design map', s: '14 build phases written, every prototype screen mapped to its native version.' },
+  { d: 'Late Oct', t: 'Native build and first TestFlight', s: 'Design system, data, screens, voice, onboarding, notifications, Pro and widgets, then iCloud sync with CloudKit.' },
   { d: '3 Nov', t: 'iPad and Mac from the same code', s: 'First build to the Friends test group.' },
   { d: '6 Nov', t: 'Apple Watch and AI apps on Mac', s: 'Scope grew on purpose because the foundation held.' },
   { d: '12 Nov', t: 'Mac rejected by App Review', s: 'Window could not reopen; camera asked for but never used.', miss: true },
@@ -148,7 +149,7 @@ const reviews = [
     <div class="wrap-narrow">
       <p class="label">Plan versus reality</p>
       <h2>Design thinking draws five neat stages. Shipping loops.</h2>
-      <div class="prose"><p>The git history tells the real story. Testing became the main loop, and App Review was the strictest tester of all.</p></div>
+      <div class="prose"><p>Four months from first research to approval. Research and the prototype took the first two; once the native build started, testing became the main loop, and App Review was the strictest tester of all.</p></div>
       <ol class="timeline">
         {timeline.map((t) => (
           <li class:list={[t.miss && 'miss']}><time>{t.d}</time><div><b>{t.t}</b><span>{t.s}</span></div></li>
@@ -190,7 +191,7 @@ const reviews = [
       <h2>What we can measure, honestly.</h2>
       <p class="muted" style="max-width:60ch">Keepset has no analytics by design. These are delivery facts from git, TestFlight and App Store Connect.</p>
       <div class="metrics">
-        <div><strong>25 days</strong><span>from first plan to App Review submission</span><em>Build fact</em></div>
+        <div><strong>4 months</strong><span>from first research to App Store approval</span><em>Build fact</em></div>
         <div><strong>10</strong><span>TestFlight builds across two tester groups</span><em>Build fact</em></div>
         <div><strong>1 to 2 days</strong><span>from each rejection to a fixed build</span><em>Build fact</em></div>
         <div><strong>218</strong><span>automated tests on iPhone, iPad and Mac</span><em>Build fact</em></div>
