@@ -145,7 +145,7 @@ export const cases: CaseStudy[] = [
       'Mileage apps feel like tax tools. People who love driving, walking and riding had no way to see how much of their world they have actually explored.',
     role: 'Product owner and designer: concept, interaction, motion, map styles, App Store',
     team: 'Me + Claude Code as the engineer',
-    timeline: '2026',
+    timeline: '3 months, Sep to Nov 2026',
     platforms: ['iPhone', 'Apple Watch', 'CarPlay'],
     outcomes: [
       { value: '8', label: 'map looks for the explored world', tier: 'Build fact' },
